@@ -1,0 +1,349 @@
+<title>Update 1 Deck Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; slide plan as a numbered run sheet (the order is the talk order) */
+:root {
+  --bg: #fbfcfd;
+  --panel: #f1f4f7;
+  --fg: #16202a;
+  --muted: #56616d;
+  --rule: #d9dfe5;
+  --accent: #1f5f8b;
+  --accent-soft: #e3edf5;
+  --good: #1d7a46;
+  --warn: #9a6200;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+  --ring: #fbfcfd;
+  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171c; --panel: #1a2128; --fg: #e8edf1; --muted: #9ba7b2; --rule: #2c353e;
+    --accent: #7fb3dc; --accent-soft: #1d2c39; --good: #5cc28a; --warn: #e0a640;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --ring: #12171c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171c; --panel: #1a2128; --fg: #e8edf1; --muted: #9ba7b2; --rule: #2c353e;
+  --accent: #7fb3dc; --accent-soft: #1d2c39; --good: #5cc28a; --warn: #e0a640;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --ring: #12171c; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font-body); }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+section { display: grid; gap: 16px; min-width: 0; }
+.eyebrow { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 0.92rem; }
+.meta b { color: var(--fg); font-weight: 600; }
+.mono, code { font-family: var(--font-mono); font-size: 0.88em; }
+.num { font-variant-numeric: tabular-nums; }
+.status { border: 1px solid var(--rule); border-left: 4px solid var(--good); background: var(--panel); border-radius: 6px;
+  padding: 18px 20px; display: grid; gap: 10px; }
+.status .verdict { font-weight: 700; color: var(--good); }
+.status .caveat { color: var(--warn); font-weight: 600; }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { background: var(--panel); font-weight: 600; font-size: 0.82rem; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; }
+tr.hl td { font-weight: 700; }
+.slides { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.slide { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding-block: 22px; border-bottom: 1px solid var(--rule); }
+.slide .no { font: 500 1.6rem/1 var(--font-mono); color: var(--accent); }
+.slide .body { display: grid; gap: 10px; min-width: 0; }
+.slide .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.chip { font: 500 0.72rem/1 var(--font-mono); padding: 4px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.time { background: var(--panel); color: var(--muted); }
+.msg { font-weight: 600; }
+.label { font: 500 0.7rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.field { display: grid; gap: 4px; }
+.note { color: var(--muted); font-style: italic; }
+.chart { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 10px; position: relative; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart svg text { fill: var(--muted); font: 12px var(--font-mono); }
+.chart svg text.row { fill: var(--fg); font-weight: 500; }
+.chart svg text.val { fill: var(--fg); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font: 12px/1.5 var(--font-mono);
+  padding: 6px 9px; border-radius: 4px; white-space: nowrap; }
+.qa { display: grid; gap: 14px; }
+.qa div { display: grid; gap: 3px; }
+.qa b { font-weight: 600; }
+pre.mermaid { background: var(--panel); border-radius: 6px; padding: 12px; overflow-x: auto; margin: 0; }
+@media (max-width: 520px) { .slide { grid-template-columns: 1fr; gap: 6px; } h1 { font-size: 1.7rem; } }
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:14px">
+  <div class="eyebrow">CS project · SwitchLingua · Project Update 1</div>
+  <h1>Update 1: Streaming Data &amp; Causal Baselines</h1>
+  <div class="meta">
+    <span><b>When</b> Feb 25, 2026, in class</span>
+    <span><b>Length</b> 10 minutes</span>
+    <span><b>Who presents</b> every team member</span>
+    <span><b>Graded out of</b> 10 points</span>
+  </div>
+</header>
+
+<section>
+  <div class="status">
+    <div class="verdict">Summary</div>
+    <ul>
+      <li>5 language pairs selected, and their data is processed: 122k utterances, about 2M labeled prediction points.</li>
+      <li>Switch and duration labels, the streaming loader, and the causal mask are implemented, with 9 unit tests passing.</li>
+      <li>4 naive baselines and 1 preliminary causal XLM-R model are evaluated on all 5 pairs.</li>
+    </ul>
+    <p><span class="caveat">Preliminary:</span> the XLM-R results come from about 21% of the training data, 1 epoch, and a single seed.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Rubric → slides</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Rubric item</th><th class="r">Points</th><th>Slides</th></tr></thead>
+    <tbody>
+      <tr><td>Objectives &amp; language selection</td><td class="r">2</td><td>2, 3</td></tr>
+      <tr><td>Data engineering: Streaming DataLoader, y<sub>sw</sub> / y<sub>dur</sub> for x<sub>t+1</sub></td><td class="r">3</td><td>4, 5</td></tr>
+      <tr><td>Causal constraints</td><td class="r">2</td><td>6</td></tr>
+      <tr><td>Baseline metrics: initial Anticipatory F1 and the naive current-token model</td><td class="r">2</td><td>7, 8</td></tr>
+      <tr><td>Next steps: sub-word / LID mapping challenges</td><td class="r">1</td><td>9</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Slide plan</h2>
+  <p>9 slides, 10:00 in total.</p>
+  <div class="slides">
+
+    <article class="slide"><div class="no">1</div><div class="body">
+      <div class="head"><h3>Title</h3><span class="chip time">0:20</span></div>
+      <div class="field"><div class="label">Content</div><p>"Predictive Multitask Learning for Streaming Code-Switching: Update 1", team names.</p></div>
+    </div></article>
+
+    <article class="slide"><div class="no">2</div><div class="body">
+      <div class="head"><h3>The task: predict, don't detect</h3><span class="chip">Objectives · 2 pts</span><span class="chip time">0:50</span></div>
+      <p class="msg">At token t the model sees only x<sub>1</sub>…x<sub>t</sub> and predicts whether x<sub>t+1</sub> switches language, and if so, for how long.</p>
+      <div class="field"><div class="label">Content</div><ul>
+        <li>Example: <span class="mono">我今天好 ▸ busy</span>. At "好" the model should say "switch coming, Small (1–2 words)".</li>
+        <li>Two heads: Switch (binary) and Duration (Small 1–2 / Medium 3–6 / Large 7+ words).</li>
+        <li>Use case: predictive text for bilingual users, real-time dialogue systems.</li>
+      </ul></div>
+    </div></article>
+
+    <article class="slide"><div class="no">3</div><div class="body">
+      <div class="head"><h3>Language pairs &amp; why they test universality</h3><span class="chip">Objectives · 2 pts</span><span class="chip time">1:20</span></div>
+      <p class="msg">Five pairs that differ in script, word order, morphology and spacing. A universal predictor must keep F1 steady across all of them.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Pair</th><th>Script</th><th>Order</th><th>Morphology</th><th>Spaces</th></tr></thead>
+        <tbody>
+          <tr><td>Chinese–English</td><td>Han</td><td>SVO</td><td>Isolating</td><td>No</td></tr>
+          <tr><td>Hindi–English</td><td>Devanagari</td><td>SOV</td><td>Fusional</td><td>Yes</td></tr>
+          <tr><td>Arabic–English</td><td>Arabic (RTL)</td><td>VSO/SVO</td><td>Root-and-pattern</td><td>Yes</td></tr>
+          <tr><td>Japanese–English</td><td>Kana + Kanji</td><td>SOV</td><td>Agglutinative</td><td>No</td></tr>
+          <tr><td>Russian–English</td><td>Cyrillic</td><td>Free</td><td>Highly fusional</td><td>Yes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="field"><div class="label">Notes</div><p>All five use a script different from English, so we can label every word's language
+      from its Unicode script with no learned model. SwitchLingua has no word-level language labels. Universality is
+      measured as σ, the standard deviation of F1 across pairs: lower is better.</p></div>
+    </div></article>
+
+    <article class="slide"><div class="no">4</div><div class="body">
+      <div class="head"><h3>Data pipeline &amp; Streaming DataLoader</h3><span class="chip">Data · 3 pts</span><span class="chip time">1:30</span></div>
+      <p class="msg">Raw CSV → word-level language IDs → labels for the next word → aligned to sub-words → causal batches.</p>
+      <pre class="mermaid">flowchart LR
+  A[SwitchLingua CSV] --> B[Split turns + NFKC]
+  B --> C[Script LID per char<br/>L1 / en / neutral]
+  C --> D[Word segmentation<br/>zh: jieba · ja: fugashi · others: spaces]
+  D --> E[Labels y_sw, y_dur<br/>for next word]
+  E --> F[Align to sub-words<br/>via char offsets]
+  F --> G[Causal batches]</pre>
+      <div class="field"><div class="label">Notes</div><ul>
+        <li>Punctuation and digits are neutral: they never count as a switch or toward burst length.</li>
+        <li>Training: one forward pass per sentence. The causal mask makes position t equal to a prefix-only run, so all prefixes are trained at once.</li>
+        <li>Inference: <span class="mono">stream_windows</span> feeds the literal window [x<sub>t−N</sub>…x<sub>t</sub>]. A test checks that both give identical outputs.</li>
+        <li>Split 80/10/10 by conversation, so turns of one dialogue never leak across splits.</li>
+        <li>Hindi: only the Devanagari utterances (10.7k); 60% of the file is romanized Hinglish.</li>
+      </ul></div>
+    </div></article>
+
+    <article class="slide"><div class="no">5</div><div class="body">
+      <div class="head"><h3>How labels are generated for x<sub>t+1</sub></h3><span class="chip">Data · 3 pts</span><span class="chip time">1:20</span></div>
+      <p class="msg">Each prediction sits on the last token before the next word, so the prefix includes any punctuation typed so far.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>t</th><th>x<sub>t</sub></th><th>LID</th><th>next word</th><th class="r">y<sub>sw</sub></th><th class="r">y<sub>dur</sub></th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>政権</td><td>ja</td><td>は</td><td class="r">0</td><td class="r">−1</td></tr>
+          <tr class="hl"><td>3</td><td>は</td><td>ja</td><td>CHIPS</td><td class="r">1</td><td class="r">0 · Small</td></tr>
+          <tr class="hl"><td>4</td><td>CHIPS</td><td>en</td><td>法</td><td class="r">1</td><td class="r">2 · Large</td></tr>
+          <tr><td>5</td><td>法</td><td>ja</td><td>の</td><td class="r">0</td><td class="r">−1</td></tr>
+          <tr class="hl"><td>13</td><td>、</td><td>neutral</td><td>by</td><td class="r">1</td><td class="r">1 · Medium</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mono" style="font-size:.85rem;color:var(--muted)">Sentence: トランプ政権はCHIPS法の助成条件を見直している、by the way。</p>
+      <div class="field"><div class="label">Label statistics</div>
+      <div class="tbl"><table>
+        <thead><tr><th>Pair</th><th class="r">Prediction points</th><th class="r">Switch rate</th><th class="r">Small / Med / Large</th></tr></thead>
+        <tbody>
+          <tr><td>zh-en</td><td class="r">531k</td><td class="r">7.6%</td><td class="r">35 / 21 / 43%</td></tr>
+          <tr><td>hi-en</td><td class="r">177k</td><td class="r">16.7%</td><td class="r">58 / 22 / 19%</td></tr>
+          <tr><td>ar-en</td><td class="r">358k</td><td class="r">9.1%</td><td class="r">41 / 24 / 35%</td></tr>
+          <tr><td>ja-en</td><td class="r">621k</td><td class="r">6.3%</td><td class="r">34 / 15 / 51%</td></tr>
+          <tr><td>ru-en</td><td class="r">351k</td><td class="r">9.3%</td><td class="r">40 / 26 / 34%</td></tr>
+        </tbody>
+      </table></div></div>
+      <div class="field"><div class="label">Notes</div><p>Switches are rare (6–17%), so we report F1 of the switch class, never accuracy.
+      Duration is −1 (ignored by the loss) wherever no switch follows.</p></div>
+    </div></article>
+
+    <article class="slide"><div class="no">6</div><div class="body">
+      <div class="head"><h3>Enforcing prefix-only context</h3><span class="chip">Causal · 2 pts</span><span class="chip time">1:20</span></div>
+      <p class="msg">XLM-R is bidirectional, so we add a look-ahead mask and prove with a test that the future can't leak.</p>
+      <div class="field"><div class="label">Content</div><ul>
+        <li>Backbone loaded with <span class="mono">is_decoder=True</span>, which applies a lower-triangular attention mask (plus the padding mask).</li>
+        <li>Heads: Linear(h→2) for switch, Linear(h→3) for duration, both on the hidden state at t.</li>
+        <li>Loss: <span class="mono">L = λ₁·CE_switch + λ₂·CE_duration (ignore_index = −1)</span>, λ₁ = λ₂ = 1, switch class weighted √(neg/pos).</li>
+      </ul></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Leakage test: replace every token after t</th><th class="r">Max change at positions ≤ t</th></tr></thead>
+        <tbody>
+          <tr><td>Bidirectional XLM-R (no mask)</td><td class="r">1.74 (leaks)</td></tr>
+          <tr class="hl"><td>Our causal XLM-R</td><td class="r">0.0</td></tr>
+        </tbody>
+      </table></div>
+    </div></article>
+
+    <article class="slide"><div class="no">7</div><div class="body">
+      <div class="head"><h3>Baseline results: Anticipatory F1</h3><span class="chip">Baselines · 2 pts</span><span class="chip time">1:30</span></div>
+      <p class="msg">A naive current-token model reaches 0.63 mean F1. The preliminary causal XLM-R beats it on every pair (0.70).</p>
+      <div class="chart" id="chart">
+        <div class="legend">
+          <span><i style="background:var(--s3)"></i>B2 current-LID + is-punct</span>
+          <span><i style="background:var(--s2)"></i>B3 current token (naive)</span>
+          <span><i style="background:var(--s1)"></i>Causal XLM-R (prelim.)</span>
+        </div>
+        <svg id="f1svg" viewBox="0 0 640 290" role="img" aria-label="Anticipatory F1 by language pair for three methods"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Method</th><th class="r">zh</th><th class="r">hi</th><th class="r">ar</th><th class="r">ja</th><th class="r">ru</th><th class="r">Mean</th><th class="r">σ</th></tr></thead>
+        <tbody>
+          <tr><td>B0 always predict switch</td><td class="r">.151</td><td class="r">.284</td><td class="r">.163</td><td class="r">.141</td><td class="r">.175</td><td class="r">.183</td><td class="r">.052</td></tr>
+          <tr><td>B1 current-word language</td><td class="r">.188</td><td class="r">.284</td><td class="r">.163</td><td class="r">.141</td><td class="r">.200</td><td class="r">.195</td><td class="r">.049</td></tr>
+          <tr><td>B2 + is-punctuation</td><td class="r">.562</td><td class="r">.444</td><td class="r">.638</td><td class="r">.604</td><td class="r">.516</td><td class="r">.553</td><td class="r">.068</td></tr>
+          <tr><td>B3 current token (naive)</td><td class="r">.621</td><td class="r">.591</td><td class="r">.703</td><td class="r">.684</td><td class="r">.539</td><td class="r">.628</td><td class="r">.060</td></tr>
+          <tr class="hl"><td>Causal XLM-R (prelim.)</td><td class="r">.686</td><td class="r">.700</td><td class="r">.732</td><td class="r">.769</td><td class="r">.588</td><td class="r">.695</td><td class="r">.060</td></tr>
+        </tbody>
+      </table></div>
+      <div class="field"><div class="label">Notes</div><p>Naive models estimate P(switch | current token) from training data, with the threshold tuned on dev.
+      All methods are scored on exactly the same test points. XLM-R setup: xlm-roberta-base, 4k sentences per pair, 1 epoch.</p></div>
+    </div></article>
+
+    <article class="slide"><div class="no">8</div><div class="body">
+      <div class="head"><h3>What the baselines tell us</h3><span class="chip">Baselines · 2 pts</span><span class="chip time">0:50</span></div>
+      <div class="field"><div class="label">Three findings</div><ul>
+        <li><b>Punctuation is the strongest single cue.</b> The current word's language alone gives F1 0.19; adding "is this token punctuation" gives 0.55.</li>
+        <li><b>Some words predict a switch.</b> "AI" is followed by a switch 70–75% of the time; also zh 因为 "because" and ru но "but".</li>
+        <li><b>Universality isn't solved yet.</b> σ = 0.060 for both B3 and XLM-R. Russian is hardest and Japanese easiest for every method.</li>
+      </ul></div>
+      <div class="tbl"><table>
+        <thead><tr><th>F1 by switch type (mean of 5 pairs)</th><th class="r">Intra-sentential</th><th class="r">Inter-sentential</th><th class="r">Tag</th></tr></thead>
+        <tbody>
+          <tr><td>B3 naive</td><td class="r">.489</td><td class="r">.657</td><td class="r">.751</td></tr>
+          <tr class="hl"><td>Causal XLM-R</td><td class="r">.557</td><td class="r">.778</td><td class="r">.785</td></tr>
+        </tbody>
+      </table></div>
+      <p>Duration accuracy at real switches: majority-class baseline 0.49, XLM-R 0.66.</p>
+    </div></article>
+
+    <article class="slide"><div class="no">9</div><div class="body">
+      <div class="head"><h3>Challenges &amp; next steps</h3><span class="chip">Next steps · 1 pt</span><span class="chip time">1:00</span></div>
+      <div class="field"><div class="label">Challenges</div><ul>
+        <li><b>Sub-words cross word boundaries.</b> XLM-R pieces like <span class="mono">している</span> contain three Japanese words, so 17% of ja and 7% of zh prediction points merge. No real switch is lost, because pieces never mix scripts.</li>
+        <li><b>Script-based LID has limits.</b> A Hindi film title written in Latin letters gets labeled English. Romanized Hindi and Spanish–English need a learned word-level LID.</li>
+      </ul></div>
+      <div class="field"><div class="label">Next</div><ul>
+        <li>Full training set, more epochs, 3 seeds.</li>
+        <li>Compare paradigms: causal mBERT vs natively causal multilingual LMs.</li>
+        <li>Error analysis: why Russian lags.</li>
+        <li>Word-by-word streaming demo.</li>
+      </ul></div>
+    </div></article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Anticipated questions</h2>
+  <div class="qa">
+    <div><b>Why not use a model that is already causal, like GPT?</b><span>That comparison is planned for the next phase. Masking a bidirectionally pretrained encoder creates a pretrain–finetune mismatch, and comparing the two is part of the study.</span></div>
+    <div><b>How do you know there is no future leakage?</b><span>A unit test changes every token after t and checks that outputs at t stay identical (difference 0.0). Without the mask the difference is 1.74.</span></div>
+    <div><b>Isn't the data synthetic?</b><span>Yes. SwitchLingua is LLM-generated under linguistic constraints. That explains why punctuation is such a strong cue, and we will discuss it as a limitation.</span></div>
+    <div><b>How is burst length counted for Chinese and Japanese?</b><span>In words after segmentation (jieba, fugashi), never in characters or sub-words, so every model and language uses the same unit.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Sources in the repo</h2>
+  <ul>
+    <li><span class="mono">reports/update1_results.md</span>: full write-up with every table</li>
+    <li><span class="mono">results/baselines_aligned_xlm-roberta-base.json</span>, <span class="mono">results/runs/xlmr-causal-prelim/results.json</span>: raw numbers</li>
+    <li><span class="mono">results/runs/xlmr-causal-prelim/loss_log.csv</span>: per-step loss, if you want a loss-curve slide</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function () {
+  const pairs = ["zh-en", "hi-en", "ar-en", "ja-en", "ru-en", "Mean"];
+  const series = [
+    { name: "B2 current-LID + is-punct", color: "var(--s3)", v: [.562, .444, .638, .604, .516, .553] },
+    { name: "B3 current token (naive)", color: "var(--s2)", v: [.621, .591, .703, .684, .539, .628] },
+    { name: "Causal XLM-R (prelim.)", color: "var(--s1)", v: [.686, .700, .732, .769, .588, .695] },
+  ];
+  const svg = document.getElementById("f1svg"), NS = "http://www.w3.org/2000/svg";
+  const x0 = 70, x1 = 600, lo = 0.4, hi = 0.8, top = 20, step = 42;
+  const X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; };
+  for (let t = 0.4; t <= 0.8001; t += 0.1) {
+    el("line", { x1: X(t), x2: X(t), y1: top - 8, y2: top + step * 5 + 10, stroke: "var(--rule)", "stroke-width": 1 });
+    el("text", { x: X(t), y: top + step * 6 - 6, "text-anchor": "middle" }, t.toFixed(1));
+  }
+  el("text", { x: x1, y: top + step * 6 + 12, "text-anchor": "end" }, "Anticipatory F1 (test)");
+  el("line", { x1: 0, x2: x1 + 30, y1: top + step * 4.5, y2: top + step * 4.5, stroke: "var(--rule)", "stroke-width": 1, "stroke-dasharray": "3 3" });
+  const tip = document.getElementById("tip"), box = document.getElementById("chart");
+  pairs.forEach((p, i) => {
+    const y = top + i * step + (i === 5 ? 6 : 0);
+    const vals = series.map(s => s.v[i]);
+    el("text", { x: 0, y: y + 4, class: "row" }, p);
+    el("line", { x1: X(Math.min(...vals)), x2: X(Math.max(...vals)), y1: y, y2: y, stroke: "var(--rule)", "stroke-width": 2 });
+    series.forEach(s => el("circle", { cx: X(s.v[i]), cy: y, r: 6, fill: s.color, stroke: "var(--ring)", "stroke-width": 2 }));
+    el("text", { x: X(series[2].v[i]) + 11, y: y + 4, class: "val" }, series[2].v[i].toFixed(3).slice(1));
+    const hit = el("rect", { x: 0, y: y - step / 2, width: x1 + 30, height: step, fill: "transparent" });
+    hit.addEventListener("mousemove", e => {
+      tip.innerHTML = `<b>${p}</b><br>` + series.map(s => `${s.name}: ${s.v[i].toFixed(3)}`).join("<br>");
+      const r = box.getBoundingClientRect();
+      tip.hidden = false;
+      const left = Math.min(e.clientX - r.left + 12, r.width - tip.offsetWidth - 8);
+      tip.style.left = Math.max(8, left) + "px"; tip.style.top = (e.clientY - r.top + 12) + "px";
+    });
+    hit.addEventListener("mouseleave", () => { tip.hidden = true; });
+  });
+})();
+</script>

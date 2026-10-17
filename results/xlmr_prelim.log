@@ -1,0 +1,34 @@
+W1017 12:20:57.513000 70371 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+alignment (train): {'decisions': 338370, 'aligned': 318441, 'shifted_straddle': 22695, 'dropped_collision': 19799, 'dropped_truncated': 11}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10039.83it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lm_head.dense.weight        | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+lm_head.dense.bias          | UNEXPECTED |  | 
+lm_head.bias                | UNEXPECTED |  | 
+lm_head.layer_norm.bias     | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+lm_head.layer_norm.weight   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+step 50/625 loss=1.329 sw=0.450 dur=0.879 47s
+step 100/625 loss=0.754 sw=0.259 dur=0.494 107s
+step 150/625 loss=1.252 sw=0.357 dur=0.895 172s
+step 200/625 loss=1.118 sw=0.304 dur=0.814 321s
+step 250/625 loss=1.256 sw=0.329 dur=0.927 532s
+step 300/625 loss=0.712 sw=0.191 dur=0.521 751s
+step 350/625 loss=1.200 sw=0.475 dur=0.726 895s
+step 400/625 loss=0.925 sw=0.300 dur=0.625 1083s
+step 450/625 loss=1.115 sw=0.366 dur=0.749 1229s
+step 500/625 loss=1.138 sw=0.309 dur=0.829 1470s
+step 550/625 loss=1.374 sw=0.326 dur=1.049 1751s
+step 600/625 loss=1.253 sw=0.367 dur=0.887 2161s
+zh-en: F1=0.686 P=0.671 R=0.702 dur_acc=0.644
+hi-en: F1=0.700 P=0.693 R=0.707 dur_acc=0.688
+ar-en: F1=0.732 P=0.796 R=0.676 dur_acc=0.604
+ja-en: F1=0.769 P=0.801 R=0.739 dur_acc=0.757
+ru-en: F1=0.588 P=0.638 R=0.546 dur_acc=0.618
+{'switch': {'mean_f1': 0.6948512297198123, 'sigma_universality': 0.0604534074735834}, 'duration': {'mean_f1': 0.6622662727323129, 'sigma_universality': 0.05521938078122013}}

@@ -1,0 +1,272 @@
+{
+ "per_pair": {
+  "B0 all-switch": {
+   "zh-en": {
+    "f1": 0.14151380231522706,
+    "pos_rate": 0.07614466144086475
+   },
+   "hi-en": {
+    "f1": 0.28430738622233276,
+    "pos_rate": 0.16570997854699368
+   },
+   "ar-en": {
+    "f1": 0.16260807937632887,
+    "pos_rate": 0.08849939827814979
+   },
+   "ja-en": {
+    "f1": 0.1188689575214969,
+    "pos_rate": 0.06319015253976135
+   },
+   "ru-en": {
+    "f1": 0.17481466120586864,
+    "pos_rate": 0.09577912855763222
+   }
+  },
+  "B1 current-LID": {
+   "zh-en": {
+    "precision": 0.09519184069936863,
+    "recall": 0.7893279637553486,
+    "f1": 0.16989462849093914,
+    "threshold": 0.0944,
+    "macro_f1_cs_type": 0.17085202292796853,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.1972597927279115,
+     "Intersentential": 0.15617941271377864,
+     "Intrasentential": 0.15911686334221548
+    }
+   },
+   "hi-en": {
+    "precision": 0.16570997854699368,
+    "recall": 1.0,
+    "f1": 0.28430738622233276,
+    "threshold": 0.1639,
+    "macro_f1_cs_type": 0.29920462031703093,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.33870318163511876,
+     "Intersentential": 0.17085545722713863,
+     "Intrasentential": 0.3880552220888355
+    }
+   },
+   "ar-en": {
+    "precision": 0.08849939827814979,
+    "recall": 1.0,
+    "f1": 0.16260807937632887,
+    "threshold": 0.0452,
+    "macro_f1_cs_type": 0.1680930836616906,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.21273686266848993,
+     "Intersentential": 0.0967741935483871,
+     "Intrasentential": 0.19476819476819476
+    }
+   },
+   "ja-en": {
+    "precision": 0.06319015253976135,
+    "recall": 1.0,
+    "f1": 0.1188689575214969,
+    "threshold": 0.0442,
+    "macro_f1_cs_type": 0.12022003521191686,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.13900886565128437,
+     "Intersentential": 0.0896788163118008,
+     "Intrasentential": 0.13197242367266543
+    }
+   },
+   "ru-en": {
+    "precision": 0.11529153919912333,
+    "recall": 0.7488137603795967,
+    "f1": 0.19981798757567365,
+    "threshold": 0.058,
+    "macro_f1_cs_type": 0.1999586706801705,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.23749692042374967,
+     "Intersentential": 0.17658674188998588,
+     "Intrasentential": 0.18579234972677597
+    }
+   }
+  },
+  "B2 current-LID + is-punct": {
+   "zh-en": {
+    "precision": 0.4813882395252652,
+    "recall": 0.6737981374276365,
+    "f1": 0.5615691210404865,
+    "threshold": 0.0265,
+    "macro_f1_cs_type": 0.5661461275020261,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.7094617184887998,
+     "Intersentential": 0.5527452190006169,
+     "Intrasentential": 0.43623144501666167
+    }
+   },
+   "hi-en": {
+    "precision": 0.6918518518518518,
+    "recall": 0.3268019594121763,
+    "f1": 0.44391634980988587,
+    "threshold": 0.2567,
+    "macro_f1_cs_type": 0.46048542089440986,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.5468873128447597,
+     "Intersentential": 0.5795107033639144,
+     "Intrasentential": 0.2550582464745555
+    }
+   },
+   "ar-en": {
+    "precision": 0.6562384983437615,
+    "recall": 0.6216875871687587,
+    "f1": 0.6384959713518353,
+    "threshold": 0.2126,
+    "macro_f1_cs_type": 0.6309792573240594,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.782528735632184,
+     "Intersentential": 0.6546854942233634,
+     "Intrasentential": 0.4557235421166307
+    }
+   },
+   "ja-en": {
+    "precision": 0.556241426611797,
+    "recall": 0.6591709563803847,
+    "f1": 0.603347799132052,
+    "threshold": 0.1807,
+    "macro_f1_cs_type": 0.6071796595380513,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.6914471309996392,
+     "Intersentential": 0.6375952582557155,
+     "Intrasentential": 0.4924965893587994
+    }
+   },
+   "ru-en": {
+    "precision": 0.4668428640076886,
+    "recall": 0.5762158956109134,
+    "f1": 0.5157950623838597,
+    "threshold": 0.0434,
+    "macro_f1_cs_type": 0.521647297586476,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.6613861386138613,
+     "Intersentential": 0.5007407407407407,
+     "Intrasentential": 0.40281501340482573
+    }
+   }
+  },
+  "B3 current-token identity": {
+   "zh-en": {
+    "precision": 0.5886860491322966,
+    "recall": 0.6574377045054115,
+    "f1": 0.6211652794292508,
+    "threshold": 0.2918,
+    "macro_f1_cs_type": 0.6247284725540069,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.769120287253142,
+     "Intersentential": 0.6977598237238339,
+     "Intrasentential": 0.4073053066850448
+    }
+   },
+   "hi-en": {
+    "precision": 0.5857683052595394,
+    "recall": 0.596221133659902,
+    "f1": 0.5909485000867002,
+    "threshold": 0.2577,
+    "macro_f1_cs_type": 0.6001418815642185,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.6967984934086628,
+     "Intersentential": 0.5613259668508287,
+     "Intrasentential": 0.5423011844331641
+    }
+   },
+   "ar-en": {
+    "precision": 0.7700290577002906,
+    "recall": 0.6467921896792189,
+    "f1": 0.7030509759332955,
+    "threshold": 0.3365,
+    "macro_f1_cs_type": 0.7035973159935441,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.8336538461538462,
+     "Intersentential": 0.7703703703703704,
+     "Intrasentential": 0.5067677314564157
+    }
+   },
+   "ja-en": {
+    "precision": 0.6330719557195572,
+    "recall": 0.7437008940666486,
+    "f1": 0.6839416967733899,
+    "threshold": 0.3007,
+    "macro_f1_cs_type": 0.6880750540188032,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.7678767876787679,
+     "Intersentential": 0.7134951042997019,
+     "Intrasentential": 0.5828532700779397
+    }
+   },
+   "ru-en": {
+    "precision": 0.4965,
+    "recall": 0.5889679715302492,
+    "f1": 0.538795442213782,
+    "threshold": 0.3086,
+    "macro_f1_cs_type": 0.5462531377353036,
+    "f1_by_cs_type": {
+     "Extra-sentential / Tag switching": 0.68644747393745,
+     "Intersentential": 0.5444444444444444,
+     "Intrasentential": 0.4078674948240166
+    }
+   }
+  },
+  "D0 duration majority": {
+   "zh-en": {
+    "acc": 0.4296501384344324
+   },
+   "hi-en": {
+    "acc": 0.57592722183345
+   },
+   "ar-en": {
+    "acc": 0.4166666666666667
+   },
+   "ja-en": {
+    "acc": 0.5050121918179356
+   },
+   "ru-en": {
+    "acc": 0.4080664294187426
+   }
+  },
+  "D1 duration majority | direction": {
+   "zh-en": {
+    "acc": 0.4296501384344324
+   },
+   "hi-en": {
+    "acc": 0.57592722183345
+   },
+   "ar-en": {
+    "acc": 0.448744769874477
+   },
+   "ja-en": {
+    "acc": 0.5050121918179356
+   },
+   "ru-en": {
+    "acc": 0.47568208778173193
+   }
+  }
+ },
+ "summary": {
+  "B0 all-switch": {
+   "mean_f1": 0.17642257732825084,
+   "sigma_universality": 0.05720769085324655
+  },
+  "B1 current-LID": {
+   "mean_f1": 0.18709940783735426,
+   "sigma_universality": 0.05506791676594236
+  },
+  "B2 current-LID + is-punct": {
+   "mean_f1": 0.5526248607436239,
+   "sigma_universality": 0.06811848252090401
+  },
+  "B3 current-token identity": {
+   "mean_f1": 0.6275803788872837,
+   "sigma_universality": 0.06022992976581494
+  },
+  "D0 duration majority": {
+   "mean_f1": 0.46706452963424544,
+   "sigma_universality": 0.06436096318057434
+  },
+  "D1 duration majority | direction": {
+   "mean_f1": 0.48700328194840536,
+   "sigma_universality": 0.05121143265672758
+  }
+ }
+}

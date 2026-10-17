@@ -1,0 +1,293 @@
+{
+ "zh-en": {
+  "utterances": {
+   "raw": 29561,
+   "train": 23443,
+   "test": 2902,
+   "dev": 3216
+  },
+  "lexical_words": {
+   "train": 445667,
+   "test": 55079,
+   "dev": 60046
+  },
+  "decisions": {
+   "train": 422224,
+   "test": 52177,
+   "dev": 56830
+  },
+  "switches": {
+   "train": 31797,
+   "test": 3973,
+   "dev": 4420
+  },
+  "switches_per_utt": {
+   "1": 21326,
+   "0": 2031,
+   "3": 2248,
+   "5": 756,
+   "2": 2607,
+   "4": 593
+  },
+  "dur_bin": {
+   "2": 17457,
+   "1": 8609,
+   "0": 14124
+  },
+  "direction": {
+   "zh>en": 32020,
+   "en>zh": 8170
+  },
+  "dur_by_direction": {
+   "zh>en:2": 14013,
+   "en>zh:1": 3270,
+   "zh>en:1": 5339,
+   "en>zh:2": 3444,
+   "zh>en:0": 12668,
+   "en>zh:0": 1456
+  },
+  "cs_type_switch_rate_num": {
+   "Intrasentential": 16225,
+   "Intersentential": 10610,
+   "Extra-sentential / Tag switching": 13355
+  },
+  "cs_type_switch_rate_den": {
+   "Intrasentential": 183897,
+   "Intersentential": 215613,
+   "Extra-sentential / Tag switching": 131721
+  }
+ },
+ "hi-en": {
+  "utterances": {
+   "raw": 26683,
+   "train": 8585,
+   "dropped": 15929,
+   "dev": 1113,
+   "test": 1056
+  },
+  "lexical_words": {
+   "train": 150107,
+   "dev": 19662,
+   "test": 18303
+  },
+  "decisions": {
+   "train": 141522,
+   "dev": 18549,
+   "test": 17247
+  },
+  "switches": {
+   "train": 23624,
+   "dev": 3075,
+   "test": 2858
+  },
+  "switches_per_utt": {
+   "1": 5273,
+   "3": 1795,
+   "5": 2288,
+   "2": 536,
+   "4": 615,
+   "0": 247
+  },
+  "dur_bin": {
+   "0": 17268,
+   "2": 5753,
+   "1": 6536
+  },
+  "direction": {
+   "hi>en": 18539,
+   "en>hi": 11018
+  },
+  "dur_by_direction": {
+   "hi>en:0": 11365,
+   "hi>en:2": 4662,
+   "hi>en:1": 2512,
+   "en>hi:0": 5903,
+   "en>hi:1": 4024,
+   "en>hi:2": 1091
+  },
+  "cs_type_switch_rate_num": {
+   "Extra-sentential / Tag switching": 8982,
+   "Intersentential": 7242,
+   "Intrasentential": 13333
+  },
+  "cs_type_switch_rate_den": {
+   "Extra-sentential / Tag switching": 43177,
+   "Intersentential": 76178,
+   "Intrasentential": 57963
+  }
+ },
+ "ar-en": {
+  "utterances": {
+   "raw": 26791,
+   "train": 21613,
+   "test": 2462,
+   "dev": 2716
+  },
+  "lexical_words": {
+   "train": 310896,
+   "test": 34869,
+   "dev": 38867
+  },
+  "decisions": {
+   "train": 289283,
+   "test": 32407,
+   "dev": 36151
+  },
+  "switches": {
+   "train": 26575,
+   "test": 2868,
+   "dev": 3239
+  },
+  "switches_per_utt": {
+   "2": 2344,
+   "1": 17942,
+   "0": 3749,
+   "5": 460,
+   "3": 1730,
+   "4": 566
+  },
+  "dur_bin": {
+   "0": 13505,
+   "1": 7829,
+   "2": 11348
+  },
+  "direction": {
+   "ar>en": 26165,
+   "en>ar": 6517
+  },
+  "dur_by_direction": {
+   "ar>en:0": 11425,
+   "en>ar:1": 3163,
+   "ar>en:2": 10074,
+   "en>ar:2": 1274,
+   "en>ar:0": 2080,
+   "ar>en:1": 4666
+  },
+  "cs_type_switch_rate_num": {
+   "Extra-sentential / Tag switching": 11561,
+   "Intersentential": 7412,
+   "Intrasentential": 13709
+  },
+  "cs_type_switch_rate_den": {
+   "Extra-sentential / Tag switching": 95074,
+   "Intersentential": 137399,
+   "Intrasentential": 125368
+  }
+ },
+ "ja-en": {
+  "utterances": {
+   "raw": 27877,
+   "train": 22314,
+   "dev": 2889,
+   "test": 2674
+  },
+  "lexical_words": {
+   "train": 520081,
+   "dev": 67218,
+   "test": 61085
+  },
+  "decisions": {
+   "train": 497767,
+   "dev": 64329,
+   "test": 58411
+  },
+  "switches": {
+   "train": 31356,
+   "dev": 3922,
+   "test": 3691
+  },
+  "switches_per_utt": {
+   "3": 2095,
+   "1": 20213,
+   "4": 810,
+   "0": 1400,
+   "2": 2744,
+   "5": 615
+  },
+  "dur_bin": {
+   "0": 13062,
+   "2": 19936,
+   "1": 5971
+  },
+  "direction": {
+   "ja>en": 30665,
+   "en>ja": 8304
+  },
+  "dur_by_direction": {
+   "ja>en:0": 12156,
+   "en>ja:2": 5192,
+   "ja>en:2": 14744,
+   "ja>en:1": 3765,
+   "en>ja:1": 2206,
+   "en>ja:0": 906
+  },
+  "cs_type_switch_rate_num": {
+   "Intersentential": 10970,
+   "Extra-sentential / Tag switching": 12526,
+   "Intrasentential": 15473
+  },
+  "cs_type_switch_rate_den": {
+   "Intersentential": 240364,
+   "Extra-sentential / Tag switching": 161593,
+   "Intrasentential": 218550
+  }
+ },
+ "ru-en": {
+  "utterances": {
+   "raw": 24625,
+   "train": 19573,
+   "test": 2473,
+   "dev": 2579
+  },
+  "lexical_words": {
+   "train": 297326,
+   "test": 37679,
+   "dev": 40342
+  },
+  "decisions": {
+   "train": 277753,
+   "test": 35206,
+   "dev": 37763
+  },
+  "switches": {
+   "train": 26039,
+   "test": 3372,
+   "dev": 3367
+  },
+  "switches_per_utt": {
+   "3": 1603,
+   "1": 16446,
+   "2": 3413,
+   "0": 2161,
+   "4": 585,
+   "5": 417
+  },
+  "dur_bin": {
+   "0": 13171,
+   "2": 11004,
+   "1": 8603
+  },
+  "direction": {
+   "ru>en": 25268,
+   "en>ru": 7510
+  },
+  "dur_by_direction": {
+   "ru>en:0": 11448,
+   "en>ru:2": 1923,
+   "en>ru:1": 3864,
+   "ru>en:2": 9081,
+   "en>ru:0": 1723,
+   "ru>en:1": 4739
+  },
+  "cs_type_switch_rate_num": {
+   "Extra-sentential / Tag switching": 11794,
+   "Intersentential": 7572,
+   "Intrasentential": 13412
+  },
+  "cs_type_switch_rate_den": {
+   "Extra-sentential / Tag switching": 90984,
+   "Intersentential": 133847,
+   "Intrasentential": 125891
+  }
+ }
+}

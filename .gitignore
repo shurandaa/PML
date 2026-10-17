@@ -1,0 +1,8 @@
+CLAUDE.md
+.claude/
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pt
