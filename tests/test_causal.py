@@ -8,7 +8,10 @@ from transformers import AutoTokenizer
 from cswitch.model import CausalSwitchModel
 from cswitch.streaming import stream_windows
 
-BACKBONES = os.environ.get("CS_BACKBONES", "FacebookAI/xlm-roberta-base").split(",")
+# default: one causally-masked encoder + a tiny random Qwen2 (exercises the native-decoder path quickly).
+# Full check: CS_BACKBONES=FacebookAI/xlm-roberta-base,google-bert/bert-base-multilingual-cased,Qwen/Qwen2.5-0.5B,bigscience/bloom-560m
+BACKBONES = os.environ.get(
+    "CS_BACKBONES", "FacebookAI/xlm-roberta-base,trl-internal-testing/tiny-Qwen2ForCausalLM-2.5").split(",")
 
 
 @pytest.fixture(scope="module", params=BACKBONES)

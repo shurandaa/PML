@@ -6,3 +6,4 @@ fugashi==1.5.2
 unidic-lite==1.0.8
 numpy==2.5.4
 pytest==9.1.1
+matplotlib==3.11.2

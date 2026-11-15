@@ -7,58 +7,107 @@ at inference time (and in the equivalence test).
 """
 from __future__ import annotations
 
+import os
+import pickle
 import random
 from collections import Counter
+from pathlib import Path
 
 import torch
 from torch.utils.data import Dataset
 
-from .data import IGNORE
+from .data import IGNORE, read_processed
 
 
 def align(utt: dict, tokenizer, max_len: int, stats: Counter | None = None) -> dict:
-    """Encode text and move each word-level decision onto the last sub-word before the next word."""
+    """Encode text and move each word-level decision onto the last sub-word before the next word.
+
+    Decisions are sorted by next_start, so one pointer walks over the sub-words once (linear time).
+    Rules (same as Update 1):
+      - the label goes on the last real sub-word that ends at or before the next word starts
+      - if a sub-word straddles the boundary, the label stays on the piece before it (shorter prefix)
+      - if no sub-word ends after the boundary, the next word was cut off by truncation -> dropped
+      - two decisions landing on the same sub-word -> the later one is dropped (collision)
+    """
     enc = tokenizer(utt["text"], return_offsets_mapping=True, truncation=True, max_length=max_len)
+    ids = enc["input_ids"]
     offs = enc["offset_mapping"]
     special = set(tokenizer.all_special_ids)
-    sw = [IGNORE] * len(offs)
-    dur = [IGNORE] * len(offs)
     text = utt["text"]
     stats = stats if stats is not None else Counter()
+
+    # real (non-special, non-empty) sub-word positions, in order
+    real = []
+    for i in range(len(offs)):
+        s, e = offs[i]
+        if ids[i] not in special and e > s:
+            real.append(i)
+
+    sw = [IGNORE] * len(ids)
+    dur = [IGNORE] * len(ids)
     kept = []
-    for k, (_, _, next_start, y_sw, y_dur, _) in enumerate(utt["decisions"]):
+    p = 0          # index into real
+    last = None    # last real sub-word that ends before the current boundary
+    for k, dec in enumerate(utt["decisions"]):
+        next_start, y_sw, y_dur = dec[2], dec[3], dec[4]
         stats["decisions"] += 1
-        j = None
-        for i, (s, e) in enumerate(offs):
-            if enc["input_ids"][i] in special or e == s:
-                continue
-            if e <= next_start:
-                j = i
-            else:
-                # piece i straddles the word boundary (e.g. "部剧" vs jieba "这部|剧"): keep the decision on the
-                # last piece fully before it -- still prefix-only, just with a slightly shorter prefix
-                if s < next_start and text[s:next_start].strip():
-                    stats["shifted_straddle"] += 1
-                break
-        else:
+        while p < len(real) and offs[real[p]][1] <= next_start:
+            last = real[p]
+            p += 1
+        if p == len(real):
             stats["dropped_truncated"] += 1
             continue
-        if j is None:
+        s = offs[real[p]][0]
+        if s < next_start and text[s:next_start].strip():
+            stats["shifted_straddle"] += 1
+        if last is None:
             continue
-        if sw[j] != IGNORE:
+        if sw[last] != IGNORE:
             stats["dropped_collision"] += 1
             continue
-        sw[j], dur[j] = y_sw, y_dur
+        sw[last] = y_sw
+        dur[last] = y_dur
         kept.append(k)
         stats["aligned"] += 1
-    return {"input_ids": enc["input_ids"], "kept": kept, "y_sw": sw, "y_dur": dur, "pair": utt["pair"], "cs_type": utt["cs_type"]}
+    return {"input_ids": ids, "kept": kept, "y_sw": sw, "y_dur": dur, "pair": utt["pair"],
+            "row": utt.get("row"), "turn": utt.get("turn"), "cs_type": utt["cs_type"]}
+
+
+def _cache_name(tokenizer, max_len):
+    return tokenizer.name_or_path.strip("/").replace("/", "__") + f".len{max_len}"
+
+
+def aligned_split(processed_path: Path, split: str, tokenizer, max_len: int, cache_dir: Path | None = None):
+    """Align all utterances of one pair/split. Result is cached on disk per tokenizer, because every
+    seed and epoch of a backbone reuses the exact same alignment."""
+    processed_path = Path(processed_path)
+    cache = None
+    if cache_dir is not None:
+        cache = Path(cache_dir) / _cache_name(tokenizer, max_len) / f"{processed_path.stem}.{split}.pkl"
+        if cache.exists() and cache.stat().st_mtime >= processed_path.stat().st_mtime:
+            with open(cache, "rb") as f:
+                return pickle.load(f)
+    items = []
+    stats = Counter()
+    for u in read_processed(processed_path, split):
+        items.append(align(u, tokenizer, max_len, stats))
+    out = (items, stats)
+    if cache is not None:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        # per-process temp name: two runs of the same backbone on different GPUs may build the cache at once
+        tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+        with open(tmp, "wb") as f:
+            pickle.dump(out, f)
+        os.replace(tmp, cache)
+    return out
 
 
 class SwitchDataset(Dataset):
-    def __init__(self, utts, tokenizer, max_len=128):
-        self.stats = Counter()
-        self.items = [align(u, tokenizer, max_len, self.stats) for u in utts]
-        self.items = [x for x in self.items if any(y != IGNORE for y in x["y_sw"])]
+    """Aligned utterances that still have at least one decision point after alignment."""
+
+    def __init__(self, items, stats: Counter | None = None):
+        self.stats = stats if stats is not None else Counter()
+        self.items = [x for x in items if any(y != IGNORE for y in x["y_sw"])]
 
     def __len__(self):
         return len(self.items)

@@ -1,0 +1,1405 @@
+{
+ "data": {
+  "zh-en": {
+   "switch rate": 0.0861563836020747,
+   "switches after punctuation": 0.6740554156171285,
+   "en->L1 share of switches": 0.21083123425692696,
+   "Small / Medium / Large": [
+    0.3508816120906801,
+    0.2193954659949622,
+    0.4297229219143577
+   ],
+   "capitalized 1-2 word en insertions": 0.07355163727959697,
+   "pieces/word L1 (xlm-roberta-base)": 2.055637071417877,
+   "pieces/word en (xlm-roberta-base)": 1.2097399003873823,
+   "pieces/word L1 (Qwen2.5-0.5B)": 1.1235214852522832,
+   "pieces/word en (Qwen2.5-0.5B)": 1.2630972145360635,
+   "pieces/word L1 (bloom-560m)": 1.1217547537056445,
+   "pieces/word en (bloom-560m)": 1.3330566316177828,
+   "pieces/word L1 (bert-base-multilingual-cased)": 1.745920047911364,
+   "pieces/word en (bert-base-multilingual-cased)": 1.2021767201623317
+  },
+  "hi-en": {
+   "switch rate": 0.16600836431226765,
+   "switches after punctuation": 0.3268019594121763,
+   "en->L1 share of switches": 0.36843946815955214,
+   "Small / Medium / Large": [
+    0.57592722183345,
+    0.22288313505948215,
+    0.20118964310706788
+   ],
+   "capitalized 1-2 word en insertions": 0.04583624912526242,
+   "pieces/word L1 (xlm-roberta-base)": 1.1961001755845115,
+   "pieces/word en (xlm-roberta-base)": 1.2543437583533814,
+   "pieces/word L1 (Qwen2.5-0.5B)": 3.7690601607984475,
+   "pieces/word en (Qwen2.5-0.5B)": 1.3218390804597702,
+   "pieces/word L1 (bloom-560m)": 1.4897883744570741,
+   "pieces/word en (bloom-560m)": 1.3988238438920075,
+   "pieces/word L1 (bert-base-multilingual-cased)": 1.7782090379817022,
+   "pieces/word en (bert-base-multilingual-cased)": 1.2481956696070569
+  },
+  "ar-en": {
+   "switch rate": 0.08849939827814979,
+   "switches after punctuation": 0.6216875871687587,
+   "en->L1 share of switches": 0.18270571827057183,
+   "Small / Medium / Large": [
+    0.4166666666666667,
+    0.2290794979079498,
+    0.3542538354253835
+   ],
+   "capitalized 1-2 word en insertions": 0.07810320781032078,
+   "pieces/word L1 (xlm-roberta-base)": 1.5498687664041995,
+   "pieces/word en (xlm-roberta-base)": 1.2279338513648137,
+   "pieces/word L1 (Qwen2.5-0.5B)": 2.177165354330709,
+   "pieces/word en (Qwen2.5-0.5B)": 1.2778109849239556,
+   "pieces/word L1 (bloom-560m)": 1.853371693922875,
+   "pieces/word en (bloom-560m)": 1.3657435080029223,
+   "pieces/word L1 (bert-base-multilingual-cased)": 2.1045830809610337,
+   "pieces/word en (bert-base-multilingual-cased)": 1.2216244935910208
+  },
+  "ja-en": {
+   "switch rate": 0.077537465582109,
+   "switches after punctuation": 0.7037137435619409,
+   "en->L1 share of switches": 0.21360802385470318,
+   "Small / Medium / Large": [
+    0.3407427487123882,
+    0.15397126592572513,
+    0.5052859853618867
+   ],
+   "capitalized 1-2 word en insertions": 0.07888316616969368,
+   "pieces/word L1 (xlm-roberta-base)": 2.1595912522148595,
+   "pieces/word en (xlm-roberta-base)": 1.2167353917328774,
+   "pieces/word L1 (Qwen2.5-0.5B)": 1.3107114250345882,
+   "pieces/word en (Qwen2.5-0.5B)": 1.2577692849240671,
+   "pieces/word L1 (bloom-560m)": 1.5665186048205053,
+   "pieces/word en (bloom-560m)": 1.3307854772201548,
+   "pieces/word L1 (bert-base-multilingual-cased)": 1.526299182018981,
+   "pieces/word en (bert-base-multilingual-cased)": 1.219249723423514
+  },
+  "ru-en": {
+   "switch rate": 0.0958448280765621,
+   "switches after punctuation": 0.5759643916913947,
+   "en->L1 share of switches": 0.2513353115727003,
+   "Small / Medium / Large": [
+    0.40801186943620177,
+    0.2655786350148368,
+    0.3264094955489614
+   ],
+   "capitalized 1-2 word en insertions": 0.06765578635014836,
+   "pieces/word L1 (xlm-roberta-base)": 1.4268444444444444,
+   "pieces/word en (xlm-roberta-base)": 1.2014625469398512,
+   "pieces/word L1 (Qwen2.5-0.5B)": 2.5604,
+   "pieces/word en (Qwen2.5-0.5B)": 1.2582515317214573,
+   "pieces/word L1 (bloom-560m)": 3.1788444444444446,
+   "pieces/word en (bloom-560m)": 1.3425126819948614,
+   "pieces/word L1 (bert-base-multilingual-cased)": 1.8870666666666667,
+   "pieces/word en (bert-base-multilingual-cased)": 1.1988273272284076
+  }
+ },
+ "models": {
+  "xlmr": {
+   "zh-en": {
+    "false alarm: at a word": 0.0043677399070368205,
+    "false alarm: at punctuation": 0.2829053897756188,
+    "recall: L1->en": 0.6951803383338652,
+    "recall: Large burst": 0.8618601016021884,
+    "recall: Medium burst": 0.6961347110600843,
+    "recall: Small burst": 0.5503709021296961,
+    "recall: after punctuation": 0.9052067762830095,
+    "recall: en->L1": 0.7949024293110313,
+    "recall: no punctuation cue": 0.32534775888717155
+   },
+   "hi-en": {
+    "false alarm: at a word": 0.03446627467852192,
+    "false alarm: at punctuation": 0.39724919093851135,
+    "recall: L1->en": 0.605909510618652,
+    "recall: Large burst": 0.9379710144927537,
+    "recall: Medium burst": 0.8220826792255364,
+    "recall: Small burst": 0.5755366545159983,
+    "recall: after punctuation": 0.9593147751605996,
+    "recall: en->L1": 0.8705286483064261,
+    "recall: no punctuation cue": 0.5791753291753291
+   },
+   "ar-en": {
+    "false alarm: at a word": 0.008611548097651925,
+    "false alarm: at punctuation": 0.2833690221270521,
+    "recall: L1->en": 0.7488623435722411,
+    "recall: Large burst": 0.8615485564304463,
+    "recall: Medium burst": 0.6443429731100964,
+    "recall: Small burst": 0.6920502092050209,
+    "recall: after punctuation": 0.9702748177229389,
+    "recall: en->L1": 0.7067430025445293,
+    "recall: no punctuation cue": 0.3646697388632872
+   },
+   "ja-en": {
+    "false alarm: at a word": 0.003106141285055023,
+    "false alarm: at punctuation": 0.12713841368584758,
+    "recall: L1->en": 0.7442261289210618,
+    "recall: Large burst": 0.888590844062947,
+    "recall: Medium burst": 0.7505868544600939,
+    "recall: Small burst": 0.5746486343145055,
+    "recall: after punctuation": 0.8736517719568567,
+    "recall: en->L1": 0.8197969543147208,
+    "recall: no punctuation cue": 0.4913083257090576
+   },
+   "ru-en": {
+    "false alarm: at a word": 0.009557298710666306,
+    "false alarm: at punctuation": 0.28999247554552293,
+    "recall: L1->en": 0.6319196723477342,
+    "recall: Large burst": 0.7890909090909091,
+    "recall: Medium burst": 0.5869646182495344,
+    "recall: Small burst": 0.5413333333333333,
+    "recall: after punctuation": 0.9136184097544221,
+    "recall: en->L1": 0.6414797323888233,
+    "recall: no punctuation cue": 0.25495684627944953
+   }
+  },
+  "mbert": {
+   "zh-en": {
+    "false alarm: at a word": 0.0037984041603997243,
+    "false alarm: at punctuation": 0.2724959518852649,
+    "recall: L1->en": 0.6873071603362059,
+    "recall: Large burst": 0.8620554904259476,
+    "recall: Medium burst": 0.6766169154228856,
+    "recall: Small burst": 0.5429528595357741,
+    "recall: after punctuation": 0.894867962132536,
+    "recall: en->L1": 0.7921146953405018,
+    "recall: no punctuation cue": 0.3258629572385368
+   },
+   "hi-en": {
+    "false alarm: at a word": 0.03312777857450165,
+    "false alarm: at punctuation": 0.4053398058252427,
+    "recall: L1->en": 0.5974145891043398,
+    "recall: Large burst": 0.928695652173913,
+    "recall: Medium burst": 0.8116169544740973,
+    "recall: Small burst": 0.5692588092345079,
+    "recall: after punctuation": 0.9557458957887223,
+    "recall: en->L1": 0.8638809749920862,
+    "recall: no punctuation cue": 0.5693000693000693
+   },
+   "ar-en": {
+    "false alarm: at a word": 0.007760880964866282,
+    "false alarm: at punctuation": 0.251249107780157,
+    "recall: L1->en": 0.7512798634812287,
+    "recall: Large burst": 0.8569553805774278,
+    "recall: Medium burst": 0.6301369863013698,
+    "recall: Small burst": 0.695676429567643,
+    "recall: after punctuation": 0.9641054402692092,
+    "recall: en->L1": 0.6774809160305345,
+    "recall: no punctuation cue": 0.3658986175115208
+   },
+   "ja-en": {
+    "false alarm: at a word": 0.0031787523800303353,
+    "false alarm: at punctuation": 0.1056246759979264,
+    "recall: L1->en": 0.72733540158566,
+    "recall: Large burst": 0.8737482117310443,
+    "recall: Medium burst": 0.7259389671361501,
+    "recall: Small burst": 0.5677539114293292,
+    "recall: after punctuation": 0.8574730354391372,
+    "recall: en->L1": 0.8181049069373941,
+    "recall: no punctuation cue": 0.48368405001524856
+   },
+   "ru-en": {
+    "false alarm: at a word": 0.011439455414299882,
+    "false alarm: at punctuation": 0.2982693754702784,
+    "recall: L1->en": 0.6435460430704188,
+    "recall: Large burst": 0.8036363636363636,
+    "recall: Medium burst": 0.5921787709497207,
+    "recall: Small burst": 0.5561212121212121,
+    "recall: after punctuation": 0.91928559161944,
+    "recall: en->L1": 0.6552538370720189,
+    "recall: no punctuation cue": 0.27595054816888265
+   }
+  },
+  "qwen": {
+   "zh-en": {
+    "false alarm: at a word": 0.010511467441643087,
+    "false alarm: at punctuation": 0.17545685866296554,
+    "recall: L1->en": 0.6526226194275986,
+    "recall: Large burst": 0.8452520515826495,
+    "recall: Medium burst": 0.6570991197856869,
+    "recall: Small burst": 0.5180665230916487,
+    "recall: after punctuation": 0.8253612356751371,
+    "recall: en->L1": 0.8259657506969336,
+    "recall: no punctuation cue": 0.407521895929933
+   },
+   "hi-en": {
+    "false alarm: at a word": 0.04460060232324681,
+    "false alarm: at punctuation": 0.43042071197410997,
+    "recall: L1->en": 0.6624192059095106,
+    "recall: Large burst": 0.9379710144927538,
+    "recall: Medium burst": 0.8487702773417061,
+    "recall: Small burst": 0.6362899959497773,
+    "recall: after punctuation": 0.9710920770877944,
+    "recall: en->L1": 0.8847736625514404,
+    "recall: no punctuation cue": 0.6342688842688843
+   },
+   "ar-en": {
+    "false alarm: at a word": 0.009450562256015848,
+    "false alarm: at punctuation": 0.24125624553890077,
+    "recall: L1->en": 0.7620875995449374,
+    "recall: Large burst": 0.8638451443569554,
+    "recall: Medium burst": 0.649923896499239,
+    "recall: Small burst": 0.702928870292887,
+    "recall: after punctuation": 0.9627967844456907,
+    "recall: en->L1": 0.6838422391857506,
+    "recall: no punctuation cue": 0.39447004608294933
+   },
+   "ja-en": {
+    "false alarm: at a word": 0.0030496659889631132,
+    "false alarm: at punctuation": 0.10225505443234835,
+    "recall: L1->en": 0.742387682408365,
+    "recall: Large burst": 0.8878755364806867,
+    "recall: Medium burst": 0.767605633802817,
+    "recall: Small burst": 0.588703261734288,
+    "recall: after punctuation": 0.8721109399075502,
+    "recall: en->L1": 0.8595600676818952,
+    "recall: no punctuation cue": 0.5187557182067704
+   },
+   "ru-en": {
+    "false alarm: at a word": 0.01116896582814895,
+    "false alarm: at punctuation": 0.25116629044394284,
+    "recall: L1->en": 0.639450389747655,
+    "recall: Large burst": 0.7951515151515153,
+    "recall: Medium burst": 0.5836126629422719,
+    "recall: Small burst": 0.5604848484848485,
+    "recall: after punctuation": 0.9014253821054439,
+    "recall: en->L1": 0.6544667453758363,
+    "recall: no punctuation cue": 0.2925122463261022
+   }
+  },
+  "bloom": {
+   "zh-en": {
+    "false alarm: at a word": 0.004877592814473025,
+    "false alarm: at punctuation": 0.21397177885727503,
+    "recall: L1->en": 0.6781572507713586,
+    "recall: Large burst": 0.8499413833528723,
+    "recall: Medium burst": 0.6747034060466897,
+    "recall: Small burst": 0.5580282364201962,
+    "recall: after punctuation": 0.8632286995515694,
+    "recall: en->L1": 0.8247710075667065,
+    "recall: no punctuation cue": 0.3902627511591963
+   },
+   "hi-en": {
+    "false alarm: at a word": 0.03967684879774367,
+    "false alarm: at punctuation": 0.38996763754045305,
+    "recall: L1->en": 0.6526315789473683,
+    "recall: Large burst": 0.9281159420289855,
+    "recall: Medium burst": 0.8388278388278388,
+    "recall: Small burst": 0.6247468610773592,
+    "recall: after punctuation": 0.957530335474661,
+    "recall: en->L1": 0.8721114276669834,
+    "recall: no punctuation cue": 0.6247401247401249
+   },
+   "ar-en": {
+    "false alarm: at a word": 0.007795839888131447,
+    "false alarm: at punctuation": 0.2141327623126338,
+    "recall: L1->en": 0.7562571103526734,
+    "recall: Large burst": 0.8615485564304463,
+    "recall: Medium burst": 0.6306443429731101,
+    "recall: Small burst": 0.6965132496513249,
+    "recall: after punctuation": 0.9556926528323051,
+    "recall: en->L1": 0.6666666666666666,
+    "recall: no punctuation cue": 0.38525345622119817
+   },
+   "ja-en": {
+    "false alarm: at a word": 0.002630135217994643,
+    "false alarm: at punctuation": 0.11288232244686365,
+    "recall: L1->en": 0.737561760312536,
+    "recall: Large burst": 0.8864449213161659,
+    "recall: Medium burst": 0.7582159624413146,
+    "recall: Small burst": 0.5770352691593742,
+    "recall: after punctuation": 0.8703133025166924,
+    "recall: en->L1": 0.8485617597292724,
+    "recall: no punctuation cue": 0.5022872827081427
+   },
+   "ru-en": {
+    "false alarm: at a word": 0.010853394644306194,
+    "false alarm: at punctuation": 0.2848758465011287,
+    "recall: L1->en": 0.6394503897476549,
+    "recall: Large burst": 0.7866666666666666,
+    "recall: Medium burst": 0.580633147113594,
+    "recall: Small burst": 0.5546666666666668,
+    "recall: after punctuation": 0.910355486862442,
+    "recall: en->L1": 0.6308539944903582,
+    "recall: no punctuation cue": 0.26638675064147427
+   }
+  }
+ },
+ "contexts": {
+  "xlmr": {
+   "ru-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      ",",
+      143,
+      1291
+     ],
+     [
+      "что",
+      92,
+      128
+     ],
+     [
+      "и",
+      34,
+      47
+     ],
+     [
+      "будет",
+      22,
+      22
+     ],
+     [
+      "на",
+      17,
+      17
+     ],
+     [
+      "но",
+      15,
+      15
+     ],
+     [
+      "о",
+      13,
+      13
+     ],
+     [
+      "для",
+      11,
+      11
+     ],
+     [
+      "как",
+      11,
+      12
+     ],
+     [
+      "с",
+      10,
+      10
+     ],
+     [
+      "очень",
+      9,
+      9
+     ],
+     [
+      "в",
+      8,
+      8
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      ",",
+      576,
+      1864
+     ],
+     [
+      "что",
+      36,
+      606
+     ],
+     [
+      ".",
+      17,
+      37
+     ],
+     [
+      "компания",
+      11,
+      16
+     ],
+     [
+      "и",
+      9,
+      397
+     ],
+     [
+      "—",
+      6,
+      55
+     ],
+     [
+      "'",
+      5,
+      34
+     ],
+     [
+      "5",
+      4,
+      8
+     ],
+     [
+      "experts",
+      4,
+      17
+     ],
+     [
+      "\"",
+      4,
+      21
+     ],
+     [
+      "fans",
+      3,
+      8
+     ],
+     [
+      ":",
+      3,
+      4
+     ]
+    ]
+   },
+   "ja-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      "、",
+      234,
+      998
+     ],
+     [
+      "の",
+      72,
+      72
+     ],
+     [
+      "は",
+      66,
+      70
+     ],
+     [
+      "が",
+      41,
+      41
+     ],
+     [
+      "に",
+      28,
+      28
+     ],
+     [
+      "も",
+      22,
+      22
+     ],
+     [
+      ",",
+      21,
+      277
+     ],
+     [
+      "新しい",
+      19,
+      20
+     ],
+     [
+      "で",
+      17,
+      17
+     ],
+     [
+      "『",
+      13,
+      18
+     ],
+     [
+      "て",
+      12,
+      12
+     ],
+     [
+      "。",
+      9,
+      1104
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      "、",
+      270,
+      1352
+     ],
+     [
+      "。",
+      48,
+      95
+     ],
+     [
+      "ai",
+      4,
+      10
+     ],
+     [
+      "16",
+      4,
+      6
+     ],
+     [
+      "や",
+      3,
+      90
+     ],
+     [
+      "『",
+      3,
+      49
+     ],
+     [
+      "macbook",
+      3,
+      3
+     ],
+     [
+      ",",
+      3,
+      532
+     ],
+     [
+      "nintendo",
+      2,
+      2
+     ],
+     [
+      "security",
+      2,
+      10
+     ],
+     [
+      "128",
+      2,
+      2
+     ],
+     [
+      "amazing",
+      2,
+      23
+     ]
+    ]
+   }
+  },
+  "mbert": {
+   "ru-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      ",",
+      139,
+      1291
+     ],
+     [
+      "что",
+      89,
+      128
+     ],
+     [
+      "и",
+      33,
+      47
+     ],
+     [
+      "будет",
+      22,
+      22
+     ],
+     [
+      "на",
+      16,
+      17
+     ],
+     [
+      "но",
+      15,
+      15
+     ],
+     [
+      "о",
+      13,
+      13
+     ],
+     [
+      "—",
+      12,
+      17
+     ],
+     [
+      "для",
+      11,
+      11
+     ],
+     [
+      "как",
+      11,
+      12
+     ],
+     [
+      "с",
+      10,
+      10
+     ],
+     [
+      "в",
+      8,
+      8
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      ",",
+      584,
+      1864
+     ],
+     [
+      "что",
+      48,
+      606
+     ],
+     [
+      ".",
+      16,
+      37
+     ],
+     [
+      "и",
+      11,
+      397
+     ],
+     [
+      "компания",
+      11,
+      16
+     ],
+     [
+      "\"",
+      8,
+      21
+     ],
+     [
+      "'",
+      5,
+      34
+     ],
+     [
+      "plans",
+      4,
+      5
+     ],
+     [
+      "ведь",
+      3,
+      16
+     ],
+     [
+      "goals",
+      3,
+      5
+     ],
+     [
+      "fans",
+      3,
+      8
+     ],
+     [
+      "5",
+      3,
+      8
+     ]
+    ]
+   },
+   "ja-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      "、",
+      300,
+      998
+     ],
+     [
+      "の",
+      72,
+      72
+     ],
+     [
+      "は",
+      69,
+      70
+     ],
+     [
+      "が",
+      41,
+      41
+     ],
+     [
+      "に",
+      28,
+      28
+     ],
+     [
+      "も",
+      22,
+      22
+     ],
+     [
+      ",",
+      21,
+      277
+     ],
+     [
+      "新しい",
+      20,
+      20
+     ],
+     [
+      "で",
+      17,
+      17
+     ],
+     [
+      "『",
+      12,
+      18
+     ],
+     [
+      "と",
+      12,
+      13
+     ],
+     [
+      "て",
+      12,
+      12
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      "、",
+      191,
+      1352
+     ],
+     [
+      "。",
+      48,
+      95
+     ],
+     [
+      "や",
+      5,
+      90
+     ],
+     [
+      "ai",
+      4,
+      10
+     ],
+     [
+      "16",
+      4,
+      6
+     ],
+     [
+      "『",
+      4,
+      49
+     ],
+     [
+      "\"",
+      3,
+      5
+     ],
+     [
+      "security",
+      2,
+      10
+     ],
+     [
+      "128",
+      2,
+      2
+     ],
+     [
+      "大",
+      2,
+      16
+     ],
+     [
+      "25",
+      2,
+      2
+     ],
+     [
+      "still",
+      2,
+      29
+     ]
+    ]
+   }
+  },
+  "qwen": {
+   "ru-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      ",",
+      184,
+      1291
+     ],
+     [
+      "что",
+      84,
+      128
+     ],
+     [
+      "и",
+      35,
+      47
+     ],
+     [
+      "будет",
+      21,
+      22
+     ],
+     [
+      "на",
+      16,
+      17
+     ],
+     [
+      "о",
+      13,
+      13
+     ],
+     [
+      "но",
+      13,
+      15
+     ],
+     [
+      "для",
+      10,
+      11
+     ],
+     [
+      "как",
+      10,
+      12
+     ],
+     [
+      "компания",
+      9,
+      9
+     ],
+     [
+      "в",
+      8,
+      8
+     ],
+     [
+      "очень",
+      8,
+      9
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      ",",
+      502,
+      1864
+     ],
+     [
+      "что",
+      39,
+      606
+     ],
+     [
+      ".",
+      14,
+      37
+     ],
+     [
+      "\"",
+      5,
+      21
+     ],
+     [
+      "и",
+      5,
+      397
+     ],
+     [
+      "byd",
+      4,
+      4
+     ],
+     [
+      "будет",
+      4,
+      125
+     ],
+     [
+      "просто",
+      4,
+      23
+     ],
+     [
+      "'",
+      3,
+      34
+     ],
+     [
+      "но",
+      3,
+      87
+     ],
+     [
+      "2",
+      3,
+      6
+     ],
+     [
+      "fans",
+      3,
+      8
+     ]
+    ]
+   },
+   "ja-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      "、",
+      280,
+      998
+     ],
+     [
+      "の",
+      71,
+      72
+     ],
+     [
+      "は",
+      65,
+      70
+     ],
+     [
+      "が",
+      40,
+      41
+     ],
+     [
+      "に",
+      27,
+      28
+     ],
+     [
+      "も",
+      22,
+      22
+     ],
+     [
+      "新しい",
+      20,
+      20
+     ],
+     [
+      "で",
+      17,
+      17
+     ],
+     [
+      "て",
+      12,
+      12
+     ],
+     [
+      "と",
+      11,
+      13
+     ],
+     [
+      "『",
+      10,
+      18
+     ],
+     [
+      "。",
+      9,
+      1104
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      "、",
+      197,
+      1352
+     ],
+     [
+      "。",
+      48,
+      95
+     ],
+     [
+      "ai",
+      4,
+      10
+     ],
+     [
+      ",",
+      4,
+      532
+     ],
+     [
+      "や",
+      4,
+      90
+     ],
+     [
+      "16",
+      4,
+      6
+     ],
+     [
+      "と",
+      4,
+      288
+     ],
+     [
+      "『",
+      4,
+      49
+     ],
+     [
+      "が",
+      3,
+      1031
+     ],
+     [
+      "&",
+      3,
+      3
+     ],
+     [
+      "に",
+      3,
+      765
+     ],
+     [
+      "も",
+      3,
+      513
+     ]
+    ]
+   }
+  },
+  "bloom": {
+   "ru-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      ",",
+      133,
+      1291
+     ],
+     [
+      "что",
+      83,
+      128
+     ],
+     [
+      "и",
+      36,
+      47
+     ],
+     [
+      "будет",
+      20,
+      22
+     ],
+     [
+      "на",
+      15,
+      17
+     ],
+     [
+      "о",
+      13,
+      13
+     ],
+     [
+      "как",
+      12,
+      12
+     ],
+     [
+      "но",
+      11,
+      15
+     ],
+     [
+      "для",
+      10,
+      11
+     ],
+     [
+      "\"",
+      9,
+      25
+     ],
+     [
+      "очень",
+      9,
+      9
+     ],
+     [
+      "в",
+      8,
+      8
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      ",",
+      622,
+      1864
+     ],
+     [
+      "что",
+      60,
+      606
+     ],
+     [
+      "и",
+      12,
+      397
+     ],
+     [
+      ".",
+      12,
+      37
+     ],
+     [
+      "компания",
+      9,
+      16
+     ],
+     [
+      "'",
+      6,
+      34
+     ],
+     [
+      "просто",
+      5,
+      23
+     ],
+     [
+      "byd",
+      4,
+      4
+     ],
+     [
+      "но",
+      4,
+      87
+     ],
+     [
+      "\"",
+      4,
+      21
+     ],
+     [
+      "—",
+      4,
+      55
+     ],
+     [
+      "important",
+      3,
+      24
+     ]
+    ]
+   },
+   "ja-en": {
+    "missed switches (current token, misses, of total switches there)": [
+     [
+      "、",
+      303,
+      998
+     ],
+     [
+      "の",
+      71,
+      72
+     ],
+     [
+      "は",
+      66,
+      70
+     ],
+     [
+      "が",
+      41,
+      41
+     ],
+     [
+      "に",
+      28,
+      28
+     ],
+     [
+      "も",
+      22,
+      22
+     ],
+     [
+      "新しい",
+      20,
+      20
+     ],
+     [
+      ",",
+      18,
+      277
+     ],
+     [
+      "で",
+      17,
+      17
+     ],
+     [
+      "と",
+      13,
+      13
+     ],
+     [
+      "『",
+      12,
+      18
+     ],
+     [
+      "て",
+      12,
+      12
+     ]
+    ],
+    "false alarms (current token, false alarms, of total non-switch there)": [
+     [
+      "、",
+      163,
+      1352
+     ],
+     [
+      "。",
+      48,
+      95
+     ],
+     [
+      "『",
+      5,
+      49
+     ],
+     [
+      "ai",
+      4,
+      10
+     ],
+     [
+      ",",
+      4,
+      532
+     ],
+     [
+      "や",
+      3,
+      90
+     ],
+     [
+      "16",
+      3,
+      6
+     ],
+     [
+      "amazing",
+      3,
+      23
+     ],
+     [
+      "128",
+      2,
+      2
+     ],
+     [
+      "effective",
+      2,
+      5
+     ],
+     [
+      "scientists",
+      2,
+      9
+     ],
+     [
+      "?",
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "correlation": {
+  "xlmr": {
+   "switch rate": -0.27663869229269344,
+   "switches after punctuation": 0.36226988729766524,
+   "en->L1 share of switches": -0.35472355427813196,
+   "capitalized 1-2 word en insertions": 0.4318764089454983,
+   "pieces/word L1 (xlm-roberta-base)": 0.5429559791806614,
+   "pieces/word en (xlm-roberta-base)": 0.26732138223361035,
+   "pieces/word L1 (Qwen2.5-0.5B)": -0.4058444000978432,
+   "pieces/word en (Qwen2.5-0.5B)": -0.03063117995056856,
+   "pieces/word L1 (bloom-560m)": -0.6326088213179644,
+   "pieces/word en (bloom-560m)": -0.092519246368347,
+   "pieces/word L1 (bert-base-multilingual-cased)": -0.31643672281331486,
+   "pieces/word en (bert-base-multilingual-cased)": 0.35546250345472774
+  },
+  "mbert": {
+   "switch rate": -0.30617388942181756,
+   "switches after punctuation": 0.385742105724754,
+   "en->L1 share of switches": -0.397267846469529,
+   "capitalized 1-2 word en insertions": 0.4660343167552422,
+   "pieces/word L1 (xlm-roberta-base)": 0.5380520875553544,
+   "pieces/word en (xlm-roberta-base)": 0.2496255306357227,
+   "pieces/word L1 (Qwen2.5-0.5B)": -0.4190705156767869,
+   "pieces/word en (Qwen2.5-0.5B)": -0.04926611274176374,
+   "pieces/word L1 (bloom-560m)": -0.6173568495233173,
+   "pieces/word en (bloom-560m)": -0.09846417370202354,
+   "pieces/word L1 (bert-base-multilingual-cased)": -0.2615133706053175,
+   "pieces/word en (bert-base-multilingual-cased)": 0.33149508272558487
+  },
+  "qwen": {
+   "switch rate": -0.2519345650176464,
+   "switches after punctuation": 0.32070211081475064,
+   "en->L1 share of switches": -0.3142071737487944,
+   "capitalized 1-2 word en insertions": 0.40626313620672,
+   "pieces/word L1 (xlm-roberta-base)": 0.4702458994076393,
+   "pieces/word en (xlm-roberta-base)": 0.2792695775018165,
+   "pieces/word L1 (Qwen2.5-0.5B)": -0.3272276699243969,
+   "pieces/word en (Qwen2.5-0.5B)": -0.02208034784074752,
+   "pieces/word L1 (bloom-560m)": -0.515282854159065,
+   "pieces/word en (bloom-560m)": -0.059870033954060944,
+   "pieces/word L1 (bert-base-multilingual-cased)": -0.3095364151681621,
+   "pieces/word en (bert-base-multilingual-cased)": 0.3893131646093169
+  },
+  "bloom": {
+   "switch rate": -0.24830133815748406,
+   "switches after punctuation": 0.33901905729214776,
+   "en->L1 share of switches": -0.34202057863489493,
+   "capitalized 1-2 word en insertions": 0.4085440594111007,
+   "pieces/word L1 (xlm-roberta-base)": 0.5317883151877119,
+   "pieces/word en (xlm-roberta-base)": 0.3011995021915932,
+   "pieces/word L1 (Qwen2.5-0.5B)": -0.3973812236160448,
+   "pieces/word en (Qwen2.5-0.5B)": 0.008269517096109145,
+   "pieces/word L1 (bloom-560m)": -0.6823017431379063,
+   "pieces/word en (bloom-560m)": -0.0600198722526167,
+   "pieces/word L1 (bert-base-multilingual-cased)": -0.2921921939409103,
+   "pieces/word en (bert-base-multilingual-cased)": 0.37609744932209616
+  }
+ }
+}

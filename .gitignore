@@ -6,3 +6,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.pt
+results/runs/smoke/
+results/runs/speedtest/
+results/smoke_summary/
+*.pt.tmp

@@ -1,0 +1,14 @@
+GPU 0: update2/qwen-s14, update2/bloom-s13, update2/bloom-s15
+GPU 1: update2/qwen-s15, update2/bloom-s14
+[gpu 0] start update2/qwen-s14  (log: results/runs/update2/qwen-s14.log)
+[gpu 1] start update2/qwen-s15  (log: results/runs/update2/qwen-s15.log)
+[gpu 0] done update2/qwen-s14
+[gpu 0] start update2/bloom-s13  (log: results/runs/update2/bloom-s13.log)
+[gpu 1] done update2/qwen-s15
+[gpu 1] start update2/bloom-s14  (log: results/runs/update2/bloom-s14.log)
+[gpu 0] done update2/bloom-s13
+[gpu 0] start update2/bloom-s15  (log: results/runs/update2/bloom-s15.log)
+[gpu 1] done update2/bloom-s14
+[gpu 0] done update2/bloom-s15
+all jobs finished
+batch 2 finished

@@ -1,0 +1,130 @@
+data: train=95528 dev=12513 test=11567 utterances (1s)  alignment(train)={'decisions': 1628549, 'aligned': 1520764, 'shifted_straddle': 125538, 'dropped_collision': 101254, 'dropped_truncated': 844}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3683.27it/s]
+device=cuda amp=torch.bfloat16 steps/epoch=2986 total=5972
+step 50/5972 loss=3.213 sw=0.920 dur=2.293 0.14s/step, epoch ETA 7 min
+step 100/5972 loss=1.779 sw=0.487 dur=1.292 0.13s/step, epoch ETA 6 min
+step 150/5972 loss=0.923 sw=0.225 dur=0.698 0.13s/step, epoch ETA 6 min
+step 200/5972 loss=0.633 sw=0.129 dur=0.504 0.13s/step, epoch ETA 6 min
+step 250/5972 loss=1.064 sw=0.207 dur=0.857 0.12s/step, epoch ETA 6 min
+step 300/5972 loss=1.215 sw=0.305 dur=0.910 0.12s/step, epoch ETA 6 min
+step 350/5972 loss=0.878 sw=0.275 dur=0.603 0.12s/step, epoch ETA 5 min
+step 400/5972 loss=1.070 sw=0.232 dur=0.838 0.12s/step, epoch ETA 5 min
+step 450/5972 loss=1.212 sw=0.307 dur=0.906 0.12s/step, epoch ETA 5 min
+step 500/5972 loss=1.194 sw=0.256 dur=0.939 0.12s/step, epoch ETA 5 min
+step 550/5972 loss=1.000 sw=0.277 dur=0.724 0.12s/step, epoch ETA 5 min
+step 600/5972 loss=1.165 sw=0.331 dur=0.834 0.12s/step, epoch ETA 5 min
+step 650/5972 loss=1.042 sw=0.243 dur=0.799 0.12s/step, epoch ETA 5 min
+step 700/5972 loss=1.006 sw=0.216 dur=0.790 0.12s/step, epoch ETA 5 min
+step 750/5972 loss=1.495 sw=0.251 dur=1.245 0.12s/step, epoch ETA 5 min
+step 800/5972 loss=0.804 sw=0.195 dur=0.609 0.12s/step, epoch ETA 4 min
+step 850/5972 loss=0.966 sw=0.308 dur=0.658 0.12s/step, epoch ETA 4 min
+step 900/5972 loss=1.079 sw=0.236 dur=0.843 0.12s/step, epoch ETA 4 min
+step 950/5972 loss=1.241 sw=0.240 dur=1.001 0.12s/step, epoch ETA 4 min
+step 1000/5972 loss=0.907 sw=0.202 dur=0.705 0.12s/step, epoch ETA 4 min
+step 1050/5972 loss=0.994 sw=0.235 dur=0.759 0.12s/step, epoch ETA 4 min
+step 1100/5972 loss=1.153 sw=0.268 dur=0.885 0.12s/step, epoch ETA 4 min
+step 1150/5972 loss=1.240 sw=0.240 dur=1.000 0.12s/step, epoch ETA 4 min
+step 1200/5972 loss=0.983 sw=0.163 dur=0.820 0.12s/step, epoch ETA 4 min
+step 1250/5972 loss=1.143 sw=0.213 dur=0.930 0.12s/step, epoch ETA 4 min
+step 1300/5972 loss=0.992 sw=0.205 dur=0.786 0.12s/step, epoch ETA 3 min
+step 1350/5972 loss=1.051 sw=0.218 dur=0.834 0.12s/step, epoch ETA 3 min
+step 1400/5972 loss=0.946 sw=0.210 dur=0.735 0.12s/step, epoch ETA 3 min
+step 1450/5972 loss=1.040 sw=0.262 dur=0.778 0.12s/step, epoch ETA 3 min
+step 1500/5972 loss=1.191 sw=0.337 dur=0.854 0.12s/step, epoch ETA 3 min
+step 1550/5972 loss=0.823 sw=0.248 dur=0.575 0.12s/step, epoch ETA 3 min
+step 1600/5972 loss=0.923 sw=0.197 dur=0.726 0.12s/step, epoch ETA 3 min
+step 1650/5972 loss=1.195 sw=0.223 dur=0.971 0.12s/step, epoch ETA 3 min
+step 1700/5972 loss=0.809 sw=0.199 dur=0.611 0.12s/step, epoch ETA 3 min
+step 1750/5972 loss=0.861 sw=0.220 dur=0.641 0.12s/step, epoch ETA 3 min
+step 1800/5972 loss=0.714 sw=0.175 dur=0.539 0.12s/step, epoch ETA 2 min
+step 1850/5972 loss=0.927 sw=0.231 dur=0.696 0.12s/step, epoch ETA 2 min
+step 1900/5972 loss=0.898 sw=0.210 dur=0.689 0.12s/step, epoch ETA 2 min
+step 1950/5972 loss=1.043 sw=0.222 dur=0.821 0.12s/step, epoch ETA 2 min
+step 2000/5972 loss=1.073 sw=0.335 dur=0.738 0.12s/step, epoch ETA 2 min
+step 2050/5972 loss=0.925 sw=0.204 dur=0.721 0.12s/step, epoch ETA 2 min
+step 2100/5972 loss=0.946 sw=0.262 dur=0.683 0.12s/step, epoch ETA 2 min
+step 2150/5972 loss=1.192 sw=0.245 dur=0.946 0.12s/step, epoch ETA 2 min
+step 2200/5972 loss=0.951 sw=0.171 dur=0.780 0.12s/step, epoch ETA 2 min
+step 2250/5972 loss=0.804 sw=0.210 dur=0.593 0.12s/step, epoch ETA 1 min
+step 2300/5972 loss=1.391 sw=0.367 dur=1.024 0.12s/step, epoch ETA 1 min
+step 2350/5972 loss=1.124 sw=0.225 dur=0.899 0.12s/step, epoch ETA 1 min
+step 2400/5972 loss=1.220 sw=0.263 dur=0.957 0.12s/step, epoch ETA 1 min
+step 2450/5972 loss=0.811 sw=0.207 dur=0.604 0.12s/step, epoch ETA 1 min
+step 2500/5972 loss=0.933 sw=0.223 dur=0.710 0.12s/step, epoch ETA 1 min
+step 2550/5972 loss=0.979 sw=0.166 dur=0.813 0.12s/step, epoch ETA 1 min
+step 2600/5972 loss=0.926 sw=0.234 dur=0.692 0.12s/step, epoch ETA 1 min
+step 2650/5972 loss=0.800 sw=0.150 dur=0.650 0.12s/step, epoch ETA 1 min
+step 2700/5972 loss=0.998 sw=0.214 dur=0.784 0.12s/step, epoch ETA 1 min
+step 2750/5972 loss=0.781 sw=0.189 dur=0.592 0.12s/step, epoch ETA 0 min
+step 2800/5972 loss=1.133 sw=0.260 dur=0.872 0.12s/step, epoch ETA 0 min
+step 2850/5972 loss=0.806 sw=0.156 dur=0.650 0.12s/step, epoch ETA 0 min
+step 2900/5972 loss=0.563 sw=0.126 dur=0.437 0.12s/step, epoch ETA 0 min
+step 2950/5972 loss=0.805 sw=0.190 dur=0.615 0.12s/step, epoch ETA 0 min
+epoch 0 dev: switch F1=0.7482 duration acc=0.6875
+step 3000/5972 loss=0.806 sw=0.187 dur=0.619 0.12s/step, epoch ETA 6 min
+step 3050/5972 loss=1.051 sw=0.194 dur=0.857 0.12s/step, epoch ETA 6 min
+step 3100/5972 loss=0.602 sw=0.121 dur=0.481 0.12s/step, epoch ETA 6 min
+step 3150/5972 loss=0.767 sw=0.178 dur=0.590 0.12s/step, epoch ETA 6 min
+step 3200/5972 loss=0.702 sw=0.166 dur=0.537 0.12s/step, epoch ETA 6 min
+step 3250/5972 loss=0.580 sw=0.151 dur=0.430 0.12s/step, epoch ETA 6 min
+step 3300/5972 loss=1.092 sw=0.205 dur=0.886 0.12s/step, epoch ETA 5 min
+step 3350/5972 loss=0.702 sw=0.183 dur=0.520 0.12s/step, epoch ETA 5 min
+step 3400/5972 loss=0.798 sw=0.242 dur=0.556 0.12s/step, epoch ETA 5 min
+step 3450/5972 loss=0.991 sw=0.182 dur=0.808 0.12s/step, epoch ETA 5 min
+step 3500/5972 loss=0.783 sw=0.196 dur=0.588 0.12s/step, epoch ETA 5 min
+step 3550/5972 loss=0.866 sw=0.188 dur=0.678 0.12s/step, epoch ETA 5 min
+step 3600/5972 loss=0.907 sw=0.161 dur=0.746 0.12s/step, epoch ETA 5 min
+step 3650/5972 loss=0.963 sw=0.170 dur=0.793 0.12s/step, epoch ETA 5 min
+step 3700/5972 loss=0.731 sw=0.219 dur=0.512 0.12s/step, epoch ETA 5 min
+step 3750/5972 loss=0.618 sw=0.149 dur=0.469 0.12s/step, epoch ETA 4 min
+step 3800/5972 loss=0.839 sw=0.188 dur=0.652 0.12s/step, epoch ETA 4 min
+step 3850/5972 loss=0.700 sw=0.132 dur=0.567 0.12s/step, epoch ETA 4 min
+step 3900/5972 loss=1.038 sw=0.138 dur=0.900 0.12s/step, epoch ETA 4 min
+step 3950/5972 loss=0.997 sw=0.224 dur=0.773 0.12s/step, epoch ETA 4 min
+step 4000/5972 loss=0.810 sw=0.161 dur=0.649 0.12s/step, epoch ETA 4 min
+step 4050/5972 loss=0.932 sw=0.206 dur=0.726 0.12s/step, epoch ETA 4 min
+step 4100/5972 loss=0.752 sw=0.136 dur=0.616 0.12s/step, epoch ETA 4 min
+step 4150/5972 loss=0.792 sw=0.161 dur=0.631 0.12s/step, epoch ETA 4 min
+step 4200/5972 loss=0.767 sw=0.217 dur=0.550 0.12s/step, epoch ETA 4 min
+step 4250/5972 loss=0.835 sw=0.154 dur=0.681 0.12s/step, epoch ETA 3 min
+step 4300/5972 loss=0.613 sw=0.157 dur=0.456 0.12s/step, epoch ETA 3 min
+step 4350/5972 loss=0.902 sw=0.263 dur=0.639 0.12s/step, epoch ETA 3 min
+step 4400/5972 loss=0.792 sw=0.149 dur=0.643 0.12s/step, epoch ETA 3 min
+step 4450/5972 loss=0.774 sw=0.158 dur=0.617 0.12s/step, epoch ETA 3 min
+step 4500/5972 loss=0.839 sw=0.132 dur=0.706 0.12s/step, epoch ETA 3 min
+step 4550/5972 loss=0.620 sw=0.136 dur=0.484 0.12s/step, epoch ETA 3 min
+step 4600/5972 loss=0.591 sw=0.139 dur=0.452 0.12s/step, epoch ETA 3 min
+step 4650/5972 loss=0.640 sw=0.151 dur=0.489 0.12s/step, epoch ETA 3 min
+step 4700/5972 loss=0.897 sw=0.241 dur=0.657 0.12s/step, epoch ETA 3 min
+step 4750/5972 loss=0.392 sw=0.112 dur=0.281 0.12s/step, epoch ETA 2 min
+step 4800/5972 loss=0.486 sw=0.109 dur=0.377 0.12s/step, epoch ETA 2 min
+step 4850/5972 loss=0.741 sw=0.157 dur=0.584 0.12s/step, epoch ETA 2 min
+step 4900/5972 loss=0.542 sw=0.121 dur=0.420 0.12s/step, epoch ETA 2 min
+step 4950/5972 loss=1.077 sw=0.233 dur=0.844 0.12s/step, epoch ETA 2 min
+step 5000/5972 loss=0.896 sw=0.248 dur=0.648 0.12s/step, epoch ETA 2 min
+step 5050/5972 loss=1.133 sw=0.261 dur=0.872 0.12s/step, epoch ETA 2 min
+step 5100/5972 loss=0.861 sw=0.227 dur=0.634 0.12s/step, epoch ETA 2 min
+step 5150/5972 loss=0.782 sw=0.164 dur=0.618 0.12s/step, epoch ETA 2 min
+step 5200/5972 loss=0.767 sw=0.123 dur=0.645 0.12s/step, epoch ETA 2 min
+step 5250/5972 loss=0.650 sw=0.199 dur=0.451 0.12s/step, epoch ETA 1 min
+step 5300/5972 loss=0.614 sw=0.154 dur=0.460 0.12s/step, epoch ETA 1 min
+step 5350/5972 loss=0.692 sw=0.135 dur=0.557 0.12s/step, epoch ETA 1 min
+step 5400/5972 loss=0.829 sw=0.167 dur=0.662 0.12s/step, epoch ETA 1 min
+step 5450/5972 loss=0.721 sw=0.145 dur=0.577 0.12s/step, epoch ETA 1 min
+step 5500/5972 loss=0.971 sw=0.269 dur=0.701 0.12s/step, epoch ETA 1 min
+step 5550/5972 loss=0.483 sw=0.087 dur=0.397 0.12s/step, epoch ETA 1 min
+step 5600/5972 loss=0.879 sw=0.167 dur=0.712 0.12s/step, epoch ETA 1 min
+step 5650/5972 loss=0.463 sw=0.136 dur=0.327 0.12s/step, epoch ETA 1 min
+step 5700/5972 loss=0.591 sw=0.162 dur=0.428 0.12s/step, epoch ETA 1 min
+step 5750/5972 loss=0.673 sw=0.170 dur=0.503 0.12s/step, epoch ETA 0 min
+step 5800/5972 loss=0.814 sw=0.127 dur=0.687 0.12s/step, epoch ETA 0 min
+step 5850/5972 loss=0.683 sw=0.175 dur=0.509 0.12s/step, epoch ETA 0 min
+step 5900/5972 loss=0.626 sw=0.122 dur=0.504 0.12s/step, epoch ETA 0 min
+step 5950/5972 loss=0.800 sw=0.195 dur=0.605 0.12s/step, epoch ETA 0 min
+epoch 1 dev: switch F1=0.7485 duration acc=0.6850
+zh-en: F1=0.716 P=0.756 R=0.680 dur_acc=0.674
+hi-en: F1=0.737 P=0.744 R=0.730 dur_acc=0.702
+ar-en: F1=0.778 P=0.813 R=0.745 dur_acc=0.633
+ja-en: F1=0.819 P=0.878 R=0.768 dur_acc=0.772
+ru-en: F1=0.675 P=0.718 R=0.637 dur_acc=0.632
+{'switch': {'mean_f1': 0.7448210711649118, 'sigma_universality': 0.04973121655160585}, 'duration': {'mean_f1': 0.6824165793418085, 'sigma_universality': 0.05194036488096869}}

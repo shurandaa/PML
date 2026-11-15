@@ -1,0 +1,100 @@
+##### xlmr-s13
+threshold for zh-en (tuned on dev): 0.657
+
+typed so far ends with  lang   P(switch)  prediction                actual next word
+我                       zh         0.001  same language             朋友
+朋友                      zh         0.004  same language             推荐
+推荐                      zh         0.089  same language             给
+给                       zh         0.120  same language             我
+,                       -          0.356  same language             he  <- switch to en, Medium (3-6)
+he                      en         0.002  same language             said
+said                    en         0.096  same language             it's
+it's                    en         0.003  same language             a
+a                       en         0.004  same language             must-watch
+。                       -          0.966  SWITCH, Large (7+)        然后  <- switch to zh, Medium (3-6)
+然后                      zh         0.073  same language             我们
+我们                      zh         0.074  same language             去
+去                       zh         0.107  same language             吃
+吃                       zh         0.218  same language             dinner  <- switch to en, Small (1-2)
+dinner                  en         0.741  SWITCH, Medium (3-6)      了  <- switch to zh, Small (1-2)
+threshold for ru-en (tuned on dev): 0.664
+
+typed so far ends with  lang   P(switch)  prediction                actual next word
+Она                     ru         0.012  same language             уверена
+,                       -          0.015  same language             что
+что                     ru         0.155  same language             вратарь
+вратарь                 ru         0.129  same language             улучшит
+улучшит                 ru         0.075  same language             свою
+свою                    ru         0.037  same language             игру
+,                       -          0.940  SWITCH, Small (1-2)       you  <- switch to en, Medium (3-6)
+you                     en         0.000  same language             know
+know                    en         0.097  same language             what
+what                    en         0.015  same language             I
+I                       en         0.006  same language             mean
+threshold for ja-en (tuned on dev): 0.685
+
+typed so far ends with  lang   P(switch)  prediction                actual next word
+トランプ                    ja         0.020  same language             政権
+政権                      ja         0.003  same language             は
+は                       ja         0.086  same language             CHIPS  <- switch to en, Small (1-2)
+CHIPS                   en         0.981  SWITCH, Large (7+)        法  <- switch to ja, Large (7+)
+法                       ja         0.006  same language             の
+の                       ja         0.083  same language             助成
+助成                      ja         0.006  same language             条件
+条件                      ja         0.007  same language             を
+を                       ja         0.049  same language             見直し
+見直し                     ja         0.005  same language             て
+て                       ja         0.076  same language             いる
+、                       -          0.988  SWITCH, Small (1-2)       by  <- switch to en, Medium (3-6)
+by                      en         0.003  same language             the
+the                     en         0.001  same language             way
+##### bloom-s13
+threshold for zh-en (tuned on dev): 0.709
+
+typed so far ends with  lang   P(switch)  prediction                actual next word
+我                       zh         0.001  same language             朋友
+朋友                      zh         0.000  same language             推荐
+推荐                      zh         0.006  same language             给
+给                       zh         0.030  same language             我
+,                       -          0.363  same language             he  <- switch to en, Medium (3-6)
+he                      en         0.001  same language             said
+said                    en         0.050  same language             it's
+it's                    en         0.002  same language             a
+a                       en         0.001  same language             must-watch
+。                       -          0.987  SWITCH, Large (7+)        然后  <- switch to zh, Medium (3-6)
+然后                      zh         0.012  same language             我们
+我们                      zh         0.001  same language             去
+去                       zh         0.004  same language             吃
+吃                       zh         0.092  same language             dinner  <- switch to en, Small (1-2)
+dinner                  en         0.471  same language             了  <- switch to zh, Small (1-2)
+threshold for ru-en (tuned on dev): 0.637
+
+typed so far ends with  lang   P(switch)  prediction                actual next word
+Она                     ru         0.007  same language             уверена
+,                       -          0.003  same language             что
+что                     ru         0.111  same language             вратарь
+вратарь                 ru         0.138  same language             улучшит
+улучшит                 ru         0.055  same language             свою
+свою                    ru         0.030  same language             игру
+,                       -          0.957  SWITCH, Small (1-2)       you  <- switch to en, Medium (3-6)
+you                     en         0.000  same language             know
+know                    en         0.447  same language             what
+what                    en         0.007  same language             I
+I                       en         0.000  same language             mean
+threshold for ja-en (tuned on dev): 0.747
+
+typed so far ends with  lang   P(switch)  prediction                actual next word
+トランプ                    ja         0.004  same language             政権
+政権                      ja         0.001  same language             は
+は                       ja         0.136  same language             CHIPS  <- switch to en, Small (1-2)
+CHIPS                   en         0.995  SWITCH, Large (7+)        法  <- switch to ja, Large (7+)
+法                       ja         0.003  same language             の
+の                       ja         0.027  same language             助成
+助成                      ja         0.002  same language             条件
+条件                      ja         0.001  same language             を
+を                       ja         0.018  same language             見直し
+見直し                     ja         0.001  same language             て
+て                       ja         0.011  same language             いる
+、                       -          0.926  SWITCH, Small (1-2)       by  <- switch to en, Medium (3-6)
+by                      en         0.000  same language             the
+the                     en         0.000  same language             way

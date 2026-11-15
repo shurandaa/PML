@@ -1,4 +1,12 @@
-"""Causal multilingual encoder with switch + duration heads."""
+"""Causal multilingual backbone with switch + duration heads.
+
+Two backbone families are supported:
+  * encoders pretrained bidirectionally (XLM-R, mBERT): we load them with is_decoder=True, which puts a
+    look-ahead mask on self-attention, so position t can't see t+1.
+  * natively causal decoder LMs (Qwen, BLOOM, ...): already left-to-right, we just take the hidden states
+    (no LM head).
+tests/test_causal.py checks there is no leakage from positions > t for every backbone.
+"""
 from __future__ import annotations
 
 import torch
@@ -9,13 +17,25 @@ from transformers import AutoConfig, AutoModel
 from .data import IGNORE
 
 
+def is_native_decoder(config) -> bool:
+    """True for decoder-only LMs (architectures like Qwen2ForCausalLM), False for MLM encoders."""
+    archs = getattr(config, "architectures", None) or []
+    return any(a.endswith("ForCausalLM") for a in archs)
+
+
 class CausalSwitchModel(nn.Module):
     def __init__(self, backbone: str, dropout: float = 0.1):
         super().__init__()
-        # is_decoder=True turns the bidirectional encoder's self-attention into causal (look-ahead masked)
-        # attention; tests/test_causal.py verifies there is no leakage from positions > t.
-        config = AutoConfig.from_pretrained(backbone, is_decoder=True, add_cross_attention=False)
-        self.encoder = AutoModel.from_pretrained(backbone, config=config, add_pooling_layer=False)
+        config = AutoConfig.from_pretrained(backbone)
+        self.native_decoder = is_native_decoder(config)
+        # weights are kept in fp32 (Qwen ships bf16); mixed precision is done with autocast in train.py
+        if self.native_decoder:
+            self.encoder = AutoModel.from_pretrained(backbone, dtype=torch.float32)
+        else:
+            # is_decoder=True turns the bidirectional encoder's self-attention into causal attention
+            config = AutoConfig.from_pretrained(backbone, is_decoder=True, add_cross_attention=False)
+            self.encoder = AutoModel.from_pretrained(backbone, config=config, add_pooling_layer=False,
+                                                     dtype=torch.float32)
         h = config.hidden_size
         self.drop = nn.Dropout(dropout)
         self.switch_head = nn.Linear(h, 2)
@@ -26,8 +46,12 @@ class CausalSwitchModel(nn.Module):
         hs = self.drop(hs)
         return self.switch_head(hs), self.duration_head(hs)
 
+    def head_parameters(self):
+        return list(self.switch_head.parameters()) + list(self.duration_head.parameters())
+
 
 def multitask_loss(sw_logits, dur_logits, y_sw, y_dur, lam_sw=1.0, lam_dur=1.0, sw_weight=None):
+    """L_total = lam_sw * CE(switch) + lam_dur * CE(duration), both with ignore_index=-1."""
     l_sw = F.cross_entropy(sw_logits.reshape(-1, 2), y_sw.reshape(-1), weight=sw_weight, ignore_index=IGNORE)
     if (y_dur != IGNORE).any():
         l_dur = F.cross_entropy(dur_logits.reshape(-1, 3), y_dur.reshape(-1), ignore_index=IGNORE)
