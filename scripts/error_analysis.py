@@ -28,7 +28,7 @@ from transformers import AutoTokenizer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from aggregate import MODEL_LABEL, MODEL_ORDER, load_runs  # noqa: E402
+from aggregate import MODEL_LABEL, MODEL_ORDER, load_runs, run_pairs  # noqa: E402
 from cswitch.data import PAIRS, read_processed  # noqa: E402
 from cswitch.evaluation import common_keys  # noqa: E402
 
@@ -102,6 +102,8 @@ def data_factors(keys, feats, backbones):
         tok = AutoTokenizer.from_pretrained(b)
         short = b.split("/")[-1]
         for pair, l1, _ in PAIRS.values():
+            if pair not in PAIR_IDS:
+                continue
             words = {"L1": [], "en": []}
             for u in read_processed(PROCESSED / f"{pair}.jsonl", "test"):
                 for t in u["tokens"]:
@@ -119,9 +121,7 @@ def top_contexts(run, keys, feats, pair, n=12):
     """Most frequent current tokens at missed switches and at false alarms."""
     thr = run["thresholds"][pair]
     miss, miss_total, fa, fa_total = Counter(), Counter(), Counter(), Counter()
-    for key in keys:
-        if key[0] != pair:
-            continue
+    for key in sorted(k for k in keys if k[0] == pair):  # sorted: ties in most_common follow insertion order
         f = feats[key]
         pred = run["preds"][key]["p_sw"] >= thr
         if f["y_sw"] == 1:
@@ -158,6 +158,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     runs = load_runs(args.runs)
+    global PAIR_IDS
+    PAIR_IDS = run_pairs(runs)
     models = [m for m in MODEL_ORDER if m in runs] + [m for m in runs if m not in MODEL_ORDER]
     backbones = sorted({r["backbone"] for m in models for r in runs[m]})
     keys = common_keys(PROCESSED, PAIR_IDS, "test", backbones, args.max_len, ROOT / "data" / "cache")

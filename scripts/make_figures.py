@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PAIR_IDS = ["zh-en", "hi-en", "ar-en", "ja-en", "ru-en"]
+PAIR_IDS = ["zh-en", "hi-en", "ar-en", "ja-en", "ru-en"]  # replaced in main() by the summary's own pairs
 
 # models get the first four categorical slots in fixed order (validated for adjacent bars and lines);
 # baselines stay gray. No scatter of 4 colors: 4 hues cannot all be told apart pairwise.
@@ -249,6 +249,8 @@ def main():
     out = sdir / "figures"
     out.mkdir(parents=True, exist_ok=True)
     s = json.load(open(sdir / "summary.json"))
+    global PAIR_IDS  # the pairs this summary was scored on (Update 2 has 5, later summaries more)
+    PAIR_IDS = list(s["common_set"]["per_pair"])
     models = list(s["models"])
     fig_f1_per_pair(s, models, out)
     fig_universality(s, models, out)

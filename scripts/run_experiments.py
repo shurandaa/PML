@@ -1,14 +1,19 @@
-"""Run the Update-2 experiment grid on all available GPUs.
+"""Run an experiment grid on all available GPUs.
 
-Every run uses the FULL training set (all 5 pairs) and full dev/test. Jobs are spread over the GPUs
-(one job per GPU at a time, longest jobs first). Finished runs (results.json present) are skipped and
-interrupted runs continue from their checkpoint, so the script can simply be started again in a new
-session.
+Every run uses the FULL training set of every pair in cswitch.data.PAIRS and full dev/test. Jobs are spread over
+the GPUs (one job per GPU at a time, longest jobs first). Finished runs (results.json present) are skipped and
+interrupted runs continue from their checkpoint, so the script can simply be started again in a new session.
 
-    python scripts/run_experiments.py --dry-run          # show the plan
-    python scripts/run_experiments.py                    # run everything
-    python scripts/run_experiments.py --only xlmr,mbert  # a subset
-    python scripts/run_experiments.py --speed-test       # 100 steps per backbone, prints time per epoch
+Grids (--grid, several can be given comma-separated):
+    final     4 backbones x 3 seeds on the 12 final-stage pairs -> results/runs/final/
+    ablation  loss weighting on XLM-R, 3 seeds each              -> results/runs/ablation/
+              (lambda = (1, 1) is final/xlmr, so it is not trained again)
+    update2   the Update-2 grid (5 pairs)                        -> results/runs/update2/
+
+    python scripts/run_experiments.py --grid final,ablation --dry-run   # show the plan
+    python scripts/run_experiments.py --grid final,ablation             # run everything
+    python scripts/run_experiments.py --grid final --only xlmr,mbert    # a subset
+    python scripts/run_experiments.py --speed-test                      # 100 steps per backbone, time per epoch
 """
 import argparse
 import json
@@ -24,20 +29,36 @@ RUNS = ROOT / "results" / "runs" / "update2"
 EPOCHS = 2
 # name, backbone, seeds, extra train.py args, relative cost per run (used to balance the GPU queues)
 SEEDS = [13, 14, 15]
-GRID = [
+XLMR = "FacebookAI/xlm-roberta-base"
+UPDATE2_PAIRS = ["--pairs", "zh-en,hi-en,ar-en,ja-en,ru-en"]
+BACKBONES = [
     # bidirectionally pretrained encoders + causal mask
-    ("xlmr", "FacebookAI/xlm-roberta-base", SEEDS, [], 1.0),
+    ("xlmr", XLMR, SEEDS, [], 1.0),
     ("mbert", "google-bert/bert-base-multilingual-cased", SEEDS, [], 0.9),
     # natively causal decoder LMs (larger, so a lower backbone learning rate)
     ("qwen", "Qwen/Qwen2.5-0.5B", SEEDS, ["--lr", "2e-5"], 4.0),
     ("bloom", "bigscience/bloom-560m", SEEDS, ["--lr", "2e-5"], 4.0),
 ]
+GRIDS = {
+    "update2": [(n, b, s, extra + UPDATE2_PAIRS, c) for n, b, s, extra, c in BACKBONES],
+    "final": BACKBONES,
+    # L = lam_sw * L_switch + lam_dur * L_duration on XLM-R: single-task heads, other fixed weights, learned weights
+    "ablation": [
+        ("xlmr-swonly", XLMR, SEEDS, ["--lam-dur", "0"], 1.0),
+        ("xlmr-duronly", XLMR, SEEDS, ["--lam-sw", "0"], 1.0),
+        ("xlmr-dur0.5", XLMR, SEEDS, ["--lam-dur", "0.5"], 1.0),
+        ("xlmr-dur2", XLMR, SEEDS, ["--lam-dur", "2"], 1.0),
+        ("xlmr-uncert", XLMR, SEEDS, ["--loss-weighting", "uncertainty"], 1.0),
+    ],
+}
 
 
 def build_jobs(args):
     only = set(args.only.split(",")) if args.only else None
     jobs = []
-    for name, backbone, seeds, extra, cost in GRID:
+    grid = [("speedtest", g) for g in BACKBONES] if args.speed_test else \
+        [(group, g) for group in args.grid.split(",") for g in GRIDS[group]]
+    for group, (name, backbone, seeds, extra, cost) in grid:
         if only and name not in only:
             continue
         if args.speed_test:
@@ -47,10 +68,11 @@ def build_jobs(args):
             jobs.append({"tag": tag, "cmd": cmd, "cost": 1.0})
             continue
         for seed in seeds:
-            tag = f"update2/{name}-s{seed}"
-            # --save keeps every run's weights, so later evaluation or the demo never needs retraining
+            tag = f"{group}/{name}-s{seed}"
+            # --save keeps the weights, so later evaluation or the demo never needs retraining. Ablation runs
+            # keep only their predictions (15 more XLM-R checkpoints would be ~16 GB on the pod volume).
             cmd = ["--backbone", backbone, "--epochs", str(EPOCHS), "--seed", str(seed), "--tag", tag,
-                   "--resume", "--save"] + extra
+                   "--resume"] + (["--save"] if group != "ablation" else []) + extra
             jobs.append({"tag": tag, "cmd": cmd, "cost": cost})
     return jobs
 
@@ -91,7 +113,8 @@ def run_queue(gpu, queue, failed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default=None, help="comma-separated names from the grid (xlmr, mbert, qwen, bloom)")
+    ap.add_argument("--grid", default="final", help=f"comma-separated, from {sorted(GRIDS)}")
+    ap.add_argument("--only", default=None, help="comma-separated run names from the grid (xlmr, mbert, ...)")
     ap.add_argument("--gpus", type=int, default=None, help="number of GPUs to use (default: all)")
     ap.add_argument("--speed-test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")

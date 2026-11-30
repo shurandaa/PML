@@ -18,9 +18,10 @@ grep -v '^torch==' requirements.txt > /tmp/requirements_no_torch.txt
 $PY -m pip install -q -r /tmp/requirements_no_torch.txt
 $PY -c "import torch, transformers; assert torch.cuda.is_available(); print('transformers', transformers.__version__)"
 
-# data: the 5 language pairs used in the project
+# data: the 12 language pairs used in the project
 /workspace/venv/bin/hf download Shelton1013/SwitchLingua_text \
-  Chinese_eng.csv Hindi_eng.csv Arabic_eng.csv Japanese_eng.csv Russian_eng.csv --repo-type dataset --local-dir data
+  Chinese_eng.csv Hindi_eng.csv Arabic_eng.csv Japanese_eng.csv Russian_eng.csv Korean_eng.csv Can_Eng.csv \
+  Spanish_eng.csv French_eng.csv German_Eng.csv Italian_eng.csv Vietnamese_eng.csv --repo-type dataset --local-dir data
 $PY scripts/build_dataset.py
 
 # all tests, including the no-leakage check on the four real backbones

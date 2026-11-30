@@ -47,6 +47,11 @@ def load_runs(runs_dir):
     return dict(runs)
 
 
+def run_pairs(runs):
+    """The pairs every run was scored on, in PAIRS order (Update 2 runs have 5, final-stage runs 12)."""
+    return [p for p, *_ in PAIRS.values() if all(p in r["thresholds"] for rs in runs.values() for r in rs)]
+
+
 def f1_from_counts(tp, fp, fn):
     denom = 2 * tp + fp + fn
     return np.where(denom > 0, 2 * tp / np.maximum(denom, 1), 0.0)
@@ -58,7 +63,7 @@ def paired_bootstrap(run_a, run_b, keys, n_boot=1000, seed=0):
     diffs = np.zeros(n_boot)
     point = 0.0
     for pair in PAIR_IDS:
-        ks = [k for k in keys if k[0] == pair]
+        ks = sorted(k for k in keys if k[0] == pair)  # sorted: set order changes with PYTHONHASHSEED
         gold = np.array([run_a["preds"][k]["y_sw"] for k in ks], dtype=bool)
         pa = np.array([run_a["preds"][k]["p_sw"] >= run_a["thresholds"][pair] for k in ks])
         pb = np.array([run_b["preds"][k]["p_sw"] >= run_b["thresholds"][pair] for k in ks])
@@ -93,9 +98,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     runs = load_runs(args.runs)
+    global PAIR_IDS
+    PAIR_IDS = run_pairs(runs)
     models = [m for m in MODEL_ORDER if m in runs] + [m for m in runs if m not in MODEL_ORDER]
     backbones = sorted({r["backbone"] for m in models for r in runs[m]})
-    print("runs:", {m: [r["seed"] for r in runs[m]] for m in models})
+    print("runs:", {m: [r["seed"] for r in runs[m]] for m in models}, "pairs:", PAIR_IDS)
 
     # common decision set
     cache = ROOT / "data" / "cache"

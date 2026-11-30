@@ -23,7 +23,7 @@ hf_logging.set_verbosity_error()  # hide the weight-loading report
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from cswitch.data import make_decisions, tokenize  # noqa: E402
+from cswitch.data import PAIRS, make_decisions, tokenize  # noqa: E402
 from cswitch.model import CausalSwitchModel  # noqa: E402
 
 DUR_NAMES = ["Small (1-2)", "Medium (3-6)", "Large (7+)"]
@@ -75,7 +75,7 @@ def run_sentence(text, l1, tok, model, threshold, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="run folder with results.json and model.pt")
-    ap.add_argument("--lang", required=True, choices=["zh", "hi", "ar", "ja", "ru"], help="the non-English language")
+    ap.add_argument("--lang", required=True, choices=[l1 for _, l1, _ in PAIRS.values()], help="the non-English language")
     ap.add_argument("--text", default=None)
     args = ap.parse_args()
     device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"

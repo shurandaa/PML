@@ -25,6 +25,48 @@ def test_ja_insertion_and_return():
     assert ("は", "ja>en", 0) in sw and ("CHIPS", "en>ja", 2) in sw and ("、", "ja>en", 1) in sw
 
 
+def test_ko_particle_glued_to_english_is_a_korean_word():
+    toks, sw = _switches("WWE가 이번에 Bloodline 재결합 경기를 발표했어.", "ko")
+    assert [(t.text, t.lid) for t in toks[:3]] == [("WWE", "en"), ("가", "ko"), ("이번에", "ko")]
+    assert sw == [("WWE", "en>ko", 0), ("이번에", "ko>en", 0), ("Bloodline", "en>ko", 1)]
+
+
+def test_yue_segmented_and_switches_back():
+    toks, sw = _switches("你有冇聽到Bella嘅新聞？", "yue")
+    assert ("有冇", "yue") in [(t.text, t.lid) for t in toks]  # Cantonese word, not split into 有 / 冇
+    assert sw == [("到", "yue>en", 0), ("Bella", "en>yue", 0)]  # 嘅 新聞: 2 words -> Small
+
+
+def test_yue_row_sample_is_deterministic_and_about_one_in_14():
+    from cswitch.data import sampled
+    kept = [r for r in range(14000) if sampled("yue-en", r)]
+    assert kept == [r for r in range(14000) if sampled("yue-en", r)]
+    assert 850 < len(kept) < 1150
+    assert all(sampled("zh-en", r) for r in range(100))
+
+
+def test_es_lexical_lid_switch_after_comma():
+    _, sw = _switches("Me interesa entender cómo las decisiones afectan a todos, anyway.", "es")
+    assert sw == [(",", "es>en", 0)]
+
+
+def test_vi_insertion_and_return():
+    _, sw = _switches("Ông ấy sẽ đề xuất một chính sách fiscal policy mới để hỗ trợ quốc phòng.", "vi")
+    assert sw == [("sách", "vi>en", 0), ("policy", "en>vi", 1)]  # 6 Vietnamese syllables -> Medium
+
+
+def test_it_elision_stays_italian():
+    toks, _ = _switches("Ho letto la notizia sull'eurodeputata ieri sera.", "it")
+    assert {t.lid for t in toks if t.lid} == {"it"}
+
+
+def test_lexical_lid_ignores_neutral_and_never_touches_script_pairs():
+    from cswitch.latin_lid import decode
+    assert decode([], [], "de") == []
+    _, toks = tokenize("我今天好 busy", "zh")
+    assert [t.lid for t in toks][-1] == "en"
+
+
 def test_neutral_tokens_never_switch_or_count():
     toks, sw = _switches("प्रियदर्शन अपने 68वें जन्मदिन पर खुश हैं", "hi")
     assert sw == []

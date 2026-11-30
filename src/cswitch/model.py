@@ -50,11 +50,35 @@ class CausalSwitchModel(nn.Module):
         return list(self.switch_head.parameters()) + list(self.duration_head.parameters())
 
 
-def multitask_loss(sw_logits, dur_logits, y_sw, y_dur, lam_sw=1.0, lam_dur=1.0, sw_weight=None):
-    """L_total = lam_sw * CE(switch) + lam_dur * CE(duration), both with ignore_index=-1."""
+class UncertaintyWeighting(nn.Module):
+    """Learned task weights (Kendall et al., 2018): s_i = log sigma_i^2 per task, L = sum_i exp(-s_i) L_i + s_i.
+
+    Kept outside CausalSwitchModel so model.pt has the same format for every run."""
+
+    def __init__(self):
+        super().__init__()
+        self.log_var = nn.Parameter(torch.zeros(2))  # [switch, duration], start at weight 1
+
+    def weights(self):
+        return torch.exp(-self.log_var.detach())
+
+
+def multitask_loss(sw_logits, dur_logits, y_sw, y_dur, lam_sw=1.0, lam_dur=1.0, sw_weight=None, uncertainty=None):
+    """L_total = lam_sw * CE(switch) + lam_dur * CE(duration), both with ignore_index=-1.
+
+    With `uncertainty` (an UncertaintyWeighting) the weights are learned instead of lam_sw / lam_dur. Its duration
+    terms are only added when the batch has a switch, otherwise s_dur would drift down for nothing."""
     l_sw = F.cross_entropy(sw_logits.reshape(-1, 2), y_sw.reshape(-1), weight=sw_weight, ignore_index=IGNORE)
-    if (y_dur != IGNORE).any():
+    has_dur = bool((y_dur != IGNORE).any())
+    if has_dur:
         l_dur = F.cross_entropy(dur_logits.reshape(-1, 3), y_dur.reshape(-1), ignore_index=IGNORE)
     else:
         l_dur = sw_logits.sum() * 0.0
-    return lam_sw * l_sw + lam_dur * l_dur, l_sw.detach(), l_dur.detach()
+    if uncertainty is None:
+        total = lam_sw * l_sw + lam_dur * l_dur
+    else:
+        s = uncertainty.log_var
+        total = torch.exp(-s[0]) * l_sw + s[0]
+        if has_dur:
+            total = total + torch.exp(-s[1]) * l_dur + s[1]
+    return total, l_sw.detach(), l_dur.detach()

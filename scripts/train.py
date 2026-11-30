@@ -5,11 +5,15 @@ Examples
     python scripts/train.py --backbone FacebookAI/xlm-roberta-base --train-per-pair 4000 --epochs 1 --tag xlmr-causal-prelim
     # Update-2 full-data run (one seed)
     python scripts/train.py --backbone FacebookAI/xlm-roberta-base --epochs 2 --seed 13 --tag update2/xlmr-s13
+    # loss-weighting ablations: one task only, other fixed weights, or learned (uncertainty) weights
+    python scripts/train.py --epochs 2 --lam-dur 0 --tag ablation/xlmr-swonly-s13
+    python scripts/train.py --epochs 2 --loss-weighting uncertainty --tag ablation/xlmr-uncert-s13
     # speed test: 100 steps, small eval, prints the projected time per epoch
     python scripts/train.py --backbone Qwen/Qwen2.5-0.5B --max-steps 100 --eval-per-pair 50 --tag speedtest
 
 Model selection: after every epoch the model is scored on dev (mean switch F1 over pairs, each pair at
 its dev-best threshold); the best epoch is kept. Thresholds are tuned on dev, then applied once to test.
+A duration-only run (--lam-sw 0) has no trained switch head, so it picks its epoch by dev duration accuracy.
 
 Outputs in results/runs/<tag>/: results.json, loss_log.csv, pred_dev.csv.gz and pred_test.csv.gz (one row per decision),
 and model.pt with --save. ckpt.pt is written during training (every --ckpt-minutes and after each
@@ -33,7 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from cswitch.data import IGNORE, PAIRS  # noqa: E402
 from cswitch.evaluation import cs_type_map, score_predictions, write_predictions  # noqa: E402
 from cswitch.metrics import best_threshold, prf, universality  # noqa: E402
-from cswitch.model import CausalSwitchModel, multitask_loss  # noqa: E402
+from cswitch.model import CausalSwitchModel, UncertaintyWeighting, multitask_loss  # noqa: E402
 from cswitch.streaming import SwitchDataset, aligned_split, collate, length_bucketed_batches  # noqa: E402
 
 PAIR_IDS = [p for p, *_ in PAIRS.values()]
@@ -51,7 +55,10 @@ def parse_args():
     ap.add_argument("--head-lr", type=float, default=1e-3)
     ap.add_argument("--lam-sw", type=float, default=1.0)
     ap.add_argument("--lam-dur", type=float, default=1.0)
+    ap.add_argument("--loss-weighting", choices=["fixed", "uncertainty"], default="fixed",
+                    help="fixed: lam_sw / lam_dur; uncertainty: learned task weights (Kendall et al., 2018)")
     ap.add_argument("--max-len", type=int, default=128)
+    ap.add_argument("--pairs", default=None, help="comma-separated pair ids (default: every pair in PAIRS)")
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--tag", default=None, help="run folder under results/runs/")
     ap.add_argument("--amp", choices=["auto", "off"], default="auto", help="mixed precision on CUDA")
@@ -146,6 +153,10 @@ def save_atomic(obj, path):
 
 def main():
     args = parse_args()
+    global PAIR_IDS
+    if args.pairs:  # e.g. the 5 Update-2 pairs
+        PAIR_IDS = [p for p in PAIR_IDS if p in args.pairs.split(",")]
+        assert len(PAIR_IDS) == len(args.pairs.split(",")), f"unknown pair in {args.pairs}"
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     device = pick_device()
@@ -180,10 +191,15 @@ def main():
     pos = sum(y == 1 for x in train_ds.items for y in x["y_sw"])
     neg = sum(y == 0 for x in train_ds.items for y in x["y_sw"])
     sw_weight = torch.tensor([1.0, (neg / pos) ** 0.5], device=device)
-    opt = torch.optim.AdamW([
+    uncertainty = UncertaintyWeighting().to(device) if args.loss_weighting == "uncertainty" else None
+    groups = [
         {"params": model.encoder.parameters(), "lr": args.lr},
         {"params": model.head_parameters(), "lr": args.head_lr},
-    ], weight_decay=0.01)
+    ]
+    if uncertainty is not None:  # no weight decay: it would pull the learned weights toward 1
+        groups.append({"params": uncertainty.parameters(), "lr": args.head_lr, "weight_decay": 0.0})
+    opt = torch.optim.AdamW(groups, weight_decay=0.01)
+    select_by = "switch_f1" if args.lam_sw > 0 or uncertainty is not None else "duration_acc"
     steps_per_epoch = (len(train_ds) + args.batch_size - 1) // args.batch_size
     total_steps = args.epochs * steps_per_epoch
     sched = get_linear_schedule_with_warmup(opt, int(0.06 * total_steps), total_steps)
@@ -196,6 +212,8 @@ def main():
     if args.resume and ckpt_path.exists():
         ck = torch.load(ckpt_path, map_location=device, weights_only=False)
         model.load_state_dict(ck["model"])
+        if uncertainty is not None:
+            uncertainty.load_state_dict(ck["uncertainty"])
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
         scaler.load_state_dict(ck["scaler"])
@@ -204,7 +222,11 @@ def main():
 
     def save_ckpt():
         save_atomic({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
-                     "scaler": scaler.state_dict(), "state": state}, ckpt_path)
+                     "scaler": scaler.state_dict(), "state": state,
+                     "uncertainty": uncertainty.state_dict() if uncertainty is not None else None}, ckpt_path)
+
+    def task_weights():
+        return uncertainty.weights().tolist() if uncertainty is not None else [args.lam_sw, args.lam_dur]
 
     # loss log: on resume keep only the rows up to the checkpoint (steps after it get redone)
     old_rows = []
@@ -214,7 +236,7 @@ def main():
         old_rows = [r for r in old_rows if int(r[0]) <= state["step"]]
     log = open(out / "loss_log.csv", "w", newline="")
     logw = csv.writer(log)
-    logw.writerow(["step", "epoch", "loss", "loss_switch", "loss_duration", "sec"])
+    logw.writerow(["step", "epoch", "loss", "loss_switch", "loss_duration", "sec", "w_switch", "w_duration"])
     logw.writerows(old_rows)
 
     print(f"device={device} amp={use_amp and str(amp_dtype)} steps/epoch={steps_per_epoch} total={total_steps}")
@@ -232,10 +254,10 @@ def main():
             with amp_ctx():
                 sw, dur = model(batch["input_ids"].to(device), batch["attention_mask"].to(device))
                 loss, l_sw, l_dur = multitask_loss(sw, dur, batch["y_sw"].to(device), batch["y_dur"].to(device),
-                                                   args.lam_sw, args.lam_dur, sw_weight)
+                                                   args.lam_sw, args.lam_dur, sw_weight, uncertainty)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)  # the 2 uncertainty weights are not clipped
             scaler.step(opt)
             scaler.update()
             sched.step()
@@ -244,8 +266,9 @@ def main():
             state["batch"] = bi + 1
             steps_this_session += 1
             elapsed = time.time() - t_start
+            w_sw, w_dur = task_weights()
             logw.writerow([state["step"], ep, f"{loss.item():.4f}", f"{l_sw.item():.4f}", f"{l_dur.item():.4f}",
-                           f"{elapsed:.0f}"])
+                           f"{elapsed:.0f}", f"{w_sw:.4f}", f"{w_dur:.4f}"])
             if state["step"] % 50 == 0:
                 log.flush()
                 sec_step = (time.time() - t_epoch) / steps_this_session
@@ -271,9 +294,11 @@ def main():
         dev = dev_score(predict(model, dev_ds, tok, device, amp_ctx))
         dev["epoch"] = ep
         state["dev_history"].append(dev)
-        print(f"epoch {ep} dev: switch F1={dev['switch_f1']:.4f} duration acc={dev['duration_acc']:.4f}", flush=True)
-        if dev["switch_f1"] > state["best_dev"]:
-            state["best_dev"] = dev["switch_f1"]
+        dev["task_weights"] = task_weights()
+        print(f"epoch {ep} dev: switch F1={dev['switch_f1']:.4f} duration acc={dev['duration_acc']:.4f} "
+              f"task weights={dev['task_weights']}", flush=True)
+        if dev[select_by] > state["best_dev"]:
+            state["best_dev"] = dev[select_by]
             state["best_epoch"] = ep
             save_atomic(model.state_dict(), best_path)
         state["epoch"] = ep + 1
@@ -304,7 +329,8 @@ def main():
     json.dump({"args": vars(args), "device": gpu, "amp": bool(use_amp), "speed_test": stop,
                "alignment": {"train": train_ds.stats, "test": test_ds.stats},
                "train_size": len(train_ds), "steps": state["step"], "train_seconds": state["train_seconds"],
-               "sec_per_step": state.get("sec_per_step"), "best_epoch": state["best_epoch"],
+               "sec_per_step": state.get("sec_per_step"), "best_epoch": state["best_epoch"], "select_by": select_by,
+               "task_weights_final": task_weights(),
                "dev_history": state["dev_history"], "per_pair": per_pair, "summary": summary},
               open(out / "results.json", "w"), indent=1)
     for p, r in per_pair.items():
