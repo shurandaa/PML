@@ -120,7 +120,7 @@ def fig_universality(s, models, out):
         sg_e.append(a["sigma_universality"]["sd"])
     y = np.arange(len(names))[::-1]  # first method on top
     fig, axes = plt.subplots(1, 2, figsize=(8, 0.45 * len(names) + 1.2), sharey=True)
-    panels = [(axes[0], f1_m, f1_e, "Mean switch F1 over 5 pairs (higher is better)"),
+    panels = [(axes[0], f1_m, f1_e, f"Mean switch F1 over {len(PAIR_IDS)} pairs (higher is better)"),
               (axes[1], sg_m, sg_e, "σ_universality across pairs (lower is better)")]
     for ax, vals, errs, title in panels:
         for i in range(len(names)):
