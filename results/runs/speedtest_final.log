@@ -1,0 +1,11 @@
+GPU 0: speedtest/xlmr, speedtest/qwen
+GPU 1: speedtest/mbert, speedtest/bloom
+[gpu 0] start speedtest/xlmr  (log: results/runs/speedtest/xlmr.log)
+[gpu 1] start speedtest/mbert  (log: results/runs/speedtest/mbert.log)
+[gpu 1] done speedtest/mbert
+[gpu 1] start speedtest/bloom  (log: results/runs/speedtest/bloom.log)
+[gpu 0] done speedtest/xlmr
+[gpu 0] start speedtest/qwen  (log: results/runs/speedtest/qwen.log)
+[gpu 1] done speedtest/bloom
+[gpu 0] done speedtest/qwen
+all jobs finished

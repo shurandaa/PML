@@ -69,9 +69,33 @@ On the pod (after `setup_pod.sh`, which now downloads and builds all 12 pairs):
 nohup /workspace/venv/bin/python scripts/run_experiments.py --grid final,ablation > results/runs/runner_final.log 2>&1 &
 ```
 
-The 12 pairs have 2.6× the training utterances of Update 2, so expect about 5 hours for `final` and 2 more for
-`ablation` on 2× L40S (scaled from the Update-2 timings; the speed test gives the real number). The 12 `final`
-checkpoints take about 18 GB of the volume.
+`scripts/pod_final.sh` does all of this in one go (disk and login checks, setup, speed test, both grids in the
+background). On 2× L40S both grids took about 5 hours (0.07 s/step for XLM-R, 0.05 for mBERT, 0.13 for Qwen and
+BLOOM). The 12 `final` checkpoints take about 18 GB of the volume; only `final/xlmr-s13/model.pt` was kept, for
+the demo.
+
+Scoring, error analysis and figures run on a laptop CPU from the saved predictions:
+
+```bash
+python scripts/aggregate.py --runs results/runs/final,results/runs/ablation --out results/final
+python scripts/error_analysis.py --runs results/runs/final --out results/final
+python scripts/make_figures.py --summary results/final --runs results/runs/final
+```
+
+Results (`results/final/summary.md`, common test set of 467,308 decisions, mean of 3 seeds):
+
+| Model | Switch F1 | σ_universality | Duration acc. |
+|---|---|---|---|
+| B3 current-token identity | 0.664 | 0.089 | |
+| XLM-R (causal mask) | 0.760 | 0.070 | 0.681 |
+| mBERT (causal mask) | 0.760 | 0.069 | 0.679 |
+| Qwen2.5-0.5B | 0.764 | 0.069 | 0.675 |
+| BLOOM-560m | 0.765 | 0.066 | 0.675 |
+
+The native decoders beat the causal-masked encoders by about 0.005 F1 (paired bootstrap CI excludes 0). In the
+ablation, training the duration head alongside does not help switch prediction: switch-only reaches 0.767, and a
+larger duration weight costs switch F1 (λ_dur = 2: 0.753). Learned uncertainty weights settle at about 5 : 1.4
+for switch : duration and match the best of both heads.
 
 ## Update 2: full-data comparison of causal-masked encoders and native decoders
 

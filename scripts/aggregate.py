@@ -1,4 +1,4 @@
-"""Combine the Update-2 runs into report tables -> results/update2/summary.json + summary.md
+"""Combine training runs into report tables -> <out>/summary.json + summary.md
 
 - Every run is re-scored on the COMMON decision set (decisions kept by every backbone's tokenizer),
   with the threshold that run tuned on its own dev set. Baselines are scored on the same set.
@@ -7,6 +7,7 @@
   mean F1 between two backbones.
 
     python scripts/aggregate.py                      # results/runs/update2 -> results/update2
+    python scripts/aggregate.py --runs results/runs/final,results/runs/ablation --out results/final
     python scripts/aggregate.py --runs results/runs/smoke --out results/smoke_summary
 """
 import argparse
@@ -29,12 +30,16 @@ PROCESSED = ROOT / "data" / "processed"
 MODEL_ORDER = ["xlmr", "mbert", "qwen", "bloom"]
 MODEL_LABEL = {"xlmr": "XLM-R (causal mask)", "mbert": "mBERT (causal mask)",
                "qwen": "Qwen2.5-0.5B (native causal)", "bloom": "BLOOM-560m (native causal)"}
+# loss-weighting ablation on XLM-R (lambda = (1, 1) is "xlmr" itself)
+ABLATION = {"xlmr-swonly": "switch only (λ_dur = 0)", "xlmr-duronly": "duration only (λ_sw = 0)",
+            "xlmr-dur0.5": "λ_dur = 0.5", "xlmr-dur2": "λ_dur = 2", "xlmr-uncert": "learned (uncertainty)"}
+MODEL_LABEL.update({k: f"XLM-R, {v}" for k, v in ABLATION.items()})
 
 
 def load_runs(runs_dir):
-    """{model name: [run, ...]} for every finished run folder named <model>-s<seed>."""
+    """{model name: [run, ...]} for every finished run folder named <model>-s<seed> (runs_dir: comma-separated)."""
     runs = defaultdict(list)
-    for res_path in sorted(Path(runs_dir).glob("*/results.json")):
+    for res_path in sorted(p for d in str(runs_dir).split(",") for p in Path(d).glob("*/results.json")):
         res = json.load(open(res_path))
         if res.get("speed_test"):
             continue
@@ -150,6 +155,7 @@ def main():
                             "steps": r["res"]["steps"], "hours": r["res"]["train_seconds"] / 3600,
                             "best_epoch": r["res"].get("best_epoch"), "dev_history": r["res"].get("dev_history")}
                            for r in runs[m]]
+        agg["task_weights_final"] = [r["res"].get("task_weights_final") for r in runs[m]]
         agg["runs"] = per_run
         summary["models"][m] = agg
 
@@ -157,17 +163,19 @@ def main():
     print("baselines on the common set ...")
     summary["baselines"] = run_baselines(PROCESSED, PAIR_IDS, dev_common, test_common, verbose=False)
 
-    # paired bootstrap between backbones (first seed of each)
+    # paired bootstrap (first seed of each): between backbones, and each ablation run against lambda = (1, 1)
     summary["bootstrap"] = {}
-    for i, a in enumerate(models):
-        for b in models[i + 1:]:
-            ra = min(runs[a], key=lambda r: r["seed"])
-            rb = min(runs[b], key=lambda r: r["seed"])
-            summary["bootstrap"][f"{a} - {b}"] = paired_bootstrap(ra, rb, test_common, args.n_boot)
+    backbone_models = [m for m in models if m in MODEL_ORDER]
+    pairs = [(a, b) for i, a in enumerate(backbone_models) for b in backbone_models[i + 1:]]
+    pairs += [(a, "xlmr") for a in models if a in ABLATION and a != "xlmr-duronly" and "xlmr" in runs]
+    for a, b in pairs:
+        ra = min(runs[a], key=lambda r: r["seed"])
+        rb = min(runs[b], key=lambda r: r["seed"])
+        summary["bootstrap"][f"{a} - {b}"] = paired_bootstrap(ra, rb, test_common, args.n_boot)
 
     # Update-1 preliminary run for reference (scored on its own aligned set, 4k utt/pair, 1 epoch)
     prelim = ROOT / "results" / "runs" / "xlmr-causal-prelim" / "results.json"
-    if prelim.exists():
+    if prelim.exists() and all(p in json.load(open(prelim))["per_pair"] for p in PAIR_IDS):
         pr = json.load(open(prelim))
         summary["update1_prelim"] = {"per_pair_f1": {p: pr["per_pair"][p]["f1"] for p in PAIR_IDS},
                                      **pr["summary"]["switch"],
@@ -181,7 +189,7 @@ def main():
 def write_markdown(s, models, path):
     L = []
     cs = s["common_set"]
-    L.append(f"# Update 2 results (common decision set: {cs['test_decisions']:,} test decisions)\n")
+    L.append(f"# Results on {len(PAIR_IDS)} pairs (common decision set: {cs['test_decisions']:,} test decisions)\n")
     L.append("Scored on the test decisions kept by every tokenizer (" + ", ".join(cs["backbones"]) + "). "
              "Thresholds tuned on dev. Mean ± sd over seeds.\n")
 
@@ -233,6 +241,24 @@ def write_markdown(s, models, path):
             a = s["models"][m]
             L.append(f"| {a['label']} | " + " | ".join(fmt(a["cs_type"][t]) if t in a["cs_type"] else "–" for t in types) +
                      f" | {fmt(a['macro_f1_cs_type'])} |")
+
+    abl = [m for m in models if m in ABLATION or m == "xlmr"]
+    if any(m in ABLATION for m in abl):
+        L.append("\n## Loss-weighting ablation (XLM-R, L = λ_sw·L_switch + λ_dur·L_duration)\n")
+        L.append("A head that is not trained is shown as –. Learned weights are exp(−s) at the end of training, "
+                 "mean over seeds.\n")
+        L.append("| Setting | Switch F1 | σ_universality | Duration acc. | σ_duration | Final weights (switch, duration) |")
+        L.append("|---|---|---|---|---|---|")
+        for m in abl:
+            a = s["models"][m]
+            sw = "–" if m == "xlmr-duronly" else fmt(a["mean_f1"])
+            sg = "–" if m == "xlmr-duronly" else fmt(a["sigma_universality"])
+            du = "–" if m == "xlmr-swonly" else fmt(a["mean_duration_acc"])
+            sd = "–" if m == "xlmr-swonly" else fmt(a["sigma_duration"])
+            w = [x for x in a.get("task_weights_final", []) if x]
+            ws = f"{np.mean([x[0] for x in w]):.2f}, {np.mean([x[1] for x in w]):.2f}" if w else "1, 1"
+            label = "λ = (1, 1) (main run)" if m == "xlmr" else ABLATION[m]
+            L.append(f"| {label} | {sw} | {sg} | {du} | {sd} | {ws} |")
 
     if s["bootstrap"]:
         L.append("\n## Paired bootstrap, mean F1 difference (first seed of each model)\n")

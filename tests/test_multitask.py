@@ -57,9 +57,12 @@ def test_joint_backbone_gradient_is_the_sum_of_the_two_tasks(model):
         return [p.grad.clone() if p.grad is not None else torch.zeros_like(p) for p in params]
 
     try:
-        for both, sw_only, dur_only in zip(grad(1.0, 1.0), grad(1.0, 0.0), grad(0.0, 1.0)):
-            # float32 error relative to the tensor's scale (element-wise rtol fails on near-zero entries)
-            assert (both - sw_only - dur_only).abs().max() <= 1e-4 * both.abs().max() + 1e-8
+        g_both, g_sw, g_dur = grad(1.0, 1.0), grad(1.0, 0.0), grad(0.0, 1.0)
+        # float32 error relative to the largest gradient anywhere in the backbone: a tensor whose own gradient is
+        # rounding noise (~1e-9, e.g. an unused pooler on GPU) cannot be checked relative to itself
+        scale = max(float(b.abs().max()) for b in g_both)
+        for both, sw_only, dur_only in zip(g_both, g_sw, g_dur):
+            assert (both - sw_only - dur_only).abs().max() <= 1e-4 * scale + 1e-8
     finally:
         model.train()
 

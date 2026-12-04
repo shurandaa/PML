@@ -1,0 +1,57 @@
+GPU 0: final/qwen-s13, final/qwen-s15, final/bloom-s14, final/xlmr-s13, final/xlmr-s15, ablation/xlmr-swonly-s14, ablation/xlmr-duronly-s13, ablation/xlmr-duronly-s15, ablation/xlmr-dur0.5-s14, ablation/xlmr-dur2-s13, ablation/xlmr-dur2-s15, ablation/xlmr-uncert-s14, final/mbert-s13, final/mbert-s15
+GPU 1: final/qwen-s14, final/bloom-s13, final/bloom-s15, final/xlmr-s14, ablation/xlmr-swonly-s13, ablation/xlmr-swonly-s15, ablation/xlmr-duronly-s14, ablation/xlmr-dur0.5-s13, ablation/xlmr-dur0.5-s15, ablation/xlmr-dur2-s14, ablation/xlmr-uncert-s13, ablation/xlmr-uncert-s15, final/mbert-s14
+[gpu 0] start final/qwen-s13  (log: results/runs/final/qwen-s13.log)
+[gpu 1] start final/qwen-s14  (log: results/runs/final/qwen-s14.log)
+[gpu 0] done final/qwen-s13
+[gpu 0] start final/qwen-s15  (log: results/runs/final/qwen-s15.log)
+[gpu 1] done final/qwen-s14
+[gpu 1] start final/bloom-s13  (log: results/runs/final/bloom-s13.log)
+[gpu 1] done final/bloom-s13
+[gpu 1] start final/bloom-s15  (log: results/runs/final/bloom-s15.log)
+[gpu 0] done final/qwen-s15
+[gpu 0] start final/bloom-s14  (log: results/runs/final/bloom-s14.log)
+[gpu 1] done final/bloom-s15
+[gpu 1] start final/xlmr-s14  (log: results/runs/final/xlmr-s14.log)
+[gpu 0] done final/bloom-s14
+[gpu 0] start final/xlmr-s13  (log: results/runs/final/xlmr-s13.log)
+[gpu 1] done final/xlmr-s14
+[gpu 1] start ablation/xlmr-swonly-s13  (log: results/runs/ablation/xlmr-swonly-s13.log)
+[gpu 0] done final/xlmr-s13
+[gpu 0] start final/xlmr-s15  (log: results/runs/final/xlmr-s15.log)
+[gpu 1] done ablation/xlmr-swonly-s13
+[gpu 1] start ablation/xlmr-swonly-s15  (log: results/runs/ablation/xlmr-swonly-s15.log)
+[gpu 0] done final/xlmr-s15
+[gpu 0] start ablation/xlmr-swonly-s14  (log: results/runs/ablation/xlmr-swonly-s14.log)
+[gpu 1] done ablation/xlmr-swonly-s15
+[gpu 1] start ablation/xlmr-duronly-s14  (log: results/runs/ablation/xlmr-duronly-s14.log)
+[gpu 0] done ablation/xlmr-swonly-s14
+[gpu 0] start ablation/xlmr-duronly-s13  (log: results/runs/ablation/xlmr-duronly-s13.log)
+[gpu 1] done ablation/xlmr-duronly-s14
+[gpu 1] start ablation/xlmr-dur0.5-s13  (log: results/runs/ablation/xlmr-dur0.5-s13.log)
+[gpu 0] done ablation/xlmr-duronly-s13
+[gpu 0] start ablation/xlmr-duronly-s15  (log: results/runs/ablation/xlmr-duronly-s15.log)
+[gpu 1] done ablation/xlmr-dur0.5-s13
+[gpu 1] start ablation/xlmr-dur0.5-s15  (log: results/runs/ablation/xlmr-dur0.5-s15.log)
+[gpu 0] done ablation/xlmr-duronly-s15
+[gpu 0] start ablation/xlmr-dur0.5-s14  (log: results/runs/ablation/xlmr-dur0.5-s14.log)
+[gpu 1] done ablation/xlmr-dur0.5-s15
+[gpu 1] start ablation/xlmr-dur2-s14  (log: results/runs/ablation/xlmr-dur2-s14.log)
+[gpu 0] done ablation/xlmr-dur0.5-s14
+[gpu 0] start ablation/xlmr-dur2-s13  (log: results/runs/ablation/xlmr-dur2-s13.log)
+[gpu 1] done ablation/xlmr-dur2-s14
+[gpu 1] start ablation/xlmr-uncert-s13  (log: results/runs/ablation/xlmr-uncert-s13.log)
+[gpu 0] done ablation/xlmr-dur2-s13
+[gpu 0] start ablation/xlmr-dur2-s15  (log: results/runs/ablation/xlmr-dur2-s15.log)
+[gpu 1] done ablation/xlmr-uncert-s13
+[gpu 1] start ablation/xlmr-uncert-s15  (log: results/runs/ablation/xlmr-uncert-s15.log)
+[gpu 0] done ablation/xlmr-dur2-s15
+[gpu 0] start ablation/xlmr-uncert-s14  (log: results/runs/ablation/xlmr-uncert-s14.log)
+[gpu 1] done ablation/xlmr-uncert-s15
+[gpu 1] start final/mbert-s14  (log: results/runs/final/mbert-s14.log)
+[gpu 0] done ablation/xlmr-uncert-s14
+[gpu 0] start final/mbert-s13  (log: results/runs/final/mbert-s13.log)
+[gpu 1] done final/mbert-s14
+[gpu 0] done final/mbert-s13
+[gpu 0] start final/mbert-s15  (log: results/runs/final/mbert-s15.log)
+[gpu 0] done final/mbert-s15
+all jobs finished

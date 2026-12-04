@@ -1,0 +1,280 @@
+{
+ "args": {
+  "backbone": "FacebookAI/xlm-roberta-base",
+  "train_per_pair": 0,
+  "eval_per_pair": 0,
+  "epochs": 2,
+  "batch_size": 32,
+  "lr": 3e-05,
+  "head_lr": 0.001,
+  "lam_sw": 1.0,
+  "lam_dur": 2.0,
+  "loss_weighting": "fixed",
+  "max_len": 128,
+  "pairs": null,
+  "seed": 14,
+  "tag": "ablation/xlmr-dur2-s14",
+  "amp": "auto",
+  "max_steps": 0,
+  "ckpt_minutes": 30,
+  "resume": true,
+  "save": false,
+  "no_cache": false
+ },
+ "device": "NVIDIA L40S",
+ "amp": true,
+ "speed_test": false,
+ "alignment": {
+  "train": {
+   "decisions": 4002009,
+   "aligned": 3878065,
+   "shifted_straddle": 144018,
+   "dropped_collision": 123208,
+   "dropped_truncated": 103
+  },
+  "test": {
+   "decisions": 488046,
+   "aligned": 473157,
+   "shifted_straddle": 17325,
+   "dropped_collision": 14798
+  }
+ },
+ "train_size": 245055,
+ "steps": 15316,
+ "train_seconds": 948.2094988822937,
+ "sec_per_step": 0.06096117874448372,
+ "best_epoch": 1,
+ "select_by": "switch_f1",
+ "task_weights_final": [
+  1.0,
+  2.0
+ ],
+ "dev_history": [
+  {
+   "switch_f1": 0.7495156618751609,
+   "duration_acc": 0.6750550659971736,
+   "per_pair_f1": {
+    "zh-en": 0.7070186735350933,
+    "hi-en": 0.707849829351536,
+    "ar-en": 0.7501251877816725,
+    "ja-en": 0.8083961248654468,
+    "ru-en": 0.6844565053520276,
+    "ko-en": 0.8474074074074074,
+    "yue-en": 0.5823100537221796,
+    "es-en": 0.7829642248722316,
+    "fr-en": 0.8484726688102894,
+    "de-en": 0.7913730514627376,
+    "it-en": 0.7992337164750957,
+    "vi-en": 0.6845804988662132
+   },
+   "epoch": 0,
+   "task_weights": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "switch_f1": 0.7557787963115565,
+   "duration_acc": 0.6830892161203672,
+   "per_pair_f1": {
+    "zh-en": 0.7185669996555287,
+    "hi-en": 0.7208291541290538,
+    "ar-en": 0.7576555811656241,
+    "ja-en": 0.8153146949455997,
+    "ru-en": 0.691722458916616,
+    "ko-en": 0.8502572434335228,
+    "yue-en": 0.5945202968936131,
+    "es-en": 0.7839721254355401,
+    "fr-en": 0.8483988650182408,
+    "de-en": 0.7931904161412359,
+    "it-en": 0.7986824258864562,
+    "vi-en": 0.6962352941176471
+   },
+   "epoch": 1,
+   "task_weights": [
+    1.0,
+    2.0
+   ]
+  }
+ ],
+ "per_pair": {
+  "zh-en": {
+   "precision": 0.7374834437086093,
+   "recall": 0.7007299270072993,
+   "f1": 0.7186370676303562,
+   "threshold": 0.6708239316940308,
+   "macro_f1_cs_type": 0.727600844475648,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.7976284584980237,
+    "Intersentential": 0.8136460554371002,
+    "Intrasentential": 0.5715280194918204
+   },
+   "duration_acc": 0.6682607601308834,
+   "n_test_decisions": 48631
+  },
+  "hi-en": {
+   "precision": 0.7409704487413353,
+   "recall": 0.7106368089573128,
+   "f1": 0.7254866940525093,
+   "threshold": 0.7120319604873657,
+   "macro_f1_cs_type": 0.739840077762941,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.7598522167487685,
+    "Intersentential": 0.796950796950797,
+    "Intrasentential": 0.6627172195892574
+   },
+   "duration_acc": 0.6959412176347096,
+   "n_test_decisions": 17247
+  },
+  "ar-en": {
+   "precision": 0.8094135802469136,
+   "recall": 0.7315202231520224,
+   "f1": 0.7684981684981685,
+   "threshold": 0.6909762620925903,
+   "macro_f1_cs_type": 0.7763672663370839,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.8652482269503547,
+    "Intersentential": 0.8506787330316742,
+    "Intrasentential": 0.6131748390292224
+   },
+   "duration_acc": 0.6429567642956764,
+   "n_test_decisions": 32407
+  },
+  "ja-en": {
+   "precision": 0.8911882510013351,
+   "recall": 0.7233811975074506,
+   "f1": 0.7985643786451324,
+   "threshold": 0.7937461733818054,
+   "macro_f1_cs_type": 0.8068003961012575,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.8730920191888356,
+    "Intersentential": 0.8849557522123894,
+    "Intrasentential": 0.6623534169025475
+   },
+   "duration_acc": 0.7808182064481171,
+   "n_test_decisions": 48564
+  },
+  "ru-en": {
+   "precision": 0.6965995378012545,
+   "recall": 0.6257413997627521,
+   "f1": 0.6592719887517576,
+   "threshold": 0.685949444770813,
+   "macro_f1_cs_type": 0.6744066007197844,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.7707581227436824,
+    "Intersentential": 0.7253886010362693,
+    "Intrasentential": 0.5270730783794018
+   },
+   "duration_acc": 0.6497627520759194,
+   "n_test_decisions": 35206
+  },
+  "ko-en": {
+   "precision": 0.8675700646750847,
+   "recall": 0.8141618497109827,
+   "f1": 0.840017891754883,
+   "threshold": 0.7150261998176575,
+   "macro_f1_cs_type": 0.8480261825817833,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.8977225672877847,
+    "Intersentential": 0.9008168028004667,
+    "Intrasentential": 0.7455391776570984
+   },
+   "duration_acc": 0.7040462427745665,
+   "n_test_decisions": 32266
+  },
+  "yue-en": {
+   "precision": 0.6032962821004216,
+   "recall": 0.5694645441389291,
+   "f1": 0.585892425088405,
+   "threshold": 0.6143940091133118,
+   "macro_f1_cs_type": 0.5882560432602104,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.5675751615622366,
+    "Intersentential": 0.6402439024390244,
+    "Intrasentential": 0.5569490657793703
+   },
+   "duration_acc": 0.6653400868306801,
+   "n_test_decisions": 52601
+  },
+  "es-en": {
+   "precision": 0.8174486803519062,
+   "recall": 0.7874293785310734,
+   "f1": 0.802158273381295,
+   "threshold": 0.7634837031364441,
+   "macro_f1_cs_type": 0.7993041418161232,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.8841716658975544,
+    "Intersentential": 0.8975791433891991,
+    "Intrasentential": 0.6161616161616161
+   },
+   "duration_acc": 0.6652542372881356,
+   "n_test_decisions": 42043
+  },
+  "fr-en": {
+   "precision": 0.8573698847834724,
+   "recall": 0.8094523630907727,
+   "f1": 0.8327223615666602,
+   "threshold": 0.8392075896263123,
+   "macro_f1_cs_type": 0.8323502614937919,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.9078226208271051,
+    "Intersentential": 0.9124487004103966,
+    "Intrasentential": 0.676779463243874
+   },
+   "duration_acc": 0.6702925731432858,
+   "n_test_decisions": 39334
+  },
+  "de-en": {
+   "precision": 0.7858111161319475,
+   "recall": 0.7865219357756671,
+   "f1": 0.7861663652802893,
+   "threshold": 0.7697732448577881,
+   "macro_f1_cs_type": 0.7875723310505919,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.8478260869565217,
+    "Intersentential": 0.8673992673992674,
+    "Intrasentential": 0.6474916387959866
+   },
+   "duration_acc": 0.6739032112166441,
+   "n_test_decisions": 31184
+  },
+  "it-en": {
+   "precision": 0.8058470764617691,
+   "recall": 0.8184240578606776,
+   "f1": 0.8120868744098205,
+   "threshold": 0.7217432260513306,
+   "macro_f1_cs_type": 0.8079866095169476,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.9189439555349698,
+    "Intersentential": 0.873015873015873,
+    "Intrasentential": 0.6319999999999999
+   },
+   "duration_acc": 0.6631138180433955,
+   "n_test_decisions": 40274
+  },
+  "vi-en": {
+   "precision": 0.7380352644836272,
+   "recall": 0.6531431119037004,
+   "f1": 0.6929990539262064,
+   "threshold": 0.6947170495986938,
+   "macro_f1_cs_type": 0.7060458465010219,
+   "f1_by_cs_type": {
+    "Extra-sentential / Tag switching": 0.7872720772255988,
+    "Intersentential": 0.7719449225473322,
+    "Intrasentential": 0.5589205397301349
+   },
+   "duration_acc": 0.6765492643780651,
+   "n_test_decisions": 53400
+  }
+ },
+ "summary": {
+  "switch": {
+   "mean_f1": 0.7518751285821236,
+   "sigma_universality": 0.07387178132551542
+  },
+  "duration": {
+   "mean_f1": 0.6796865945216732,
+   "sigma_universality": 0.034497082934709364
+  }
+ }
+}

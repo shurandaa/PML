@@ -1,4 +1,5 @@
-"""Figures for the Update-2 report and slides -> results/update2/figures/*.png and *.pdf
+"""Report and slide figures -> <summary>/figures/*.png and *.pdf (default: Update 2; final stage:
+    python scripts/make_figures.py --summary results/final --runs results/runs/final)
 
 Reads results/update2/summary.json, error_analysis.json and the loss logs of the runs.
 Run scripts/aggregate.py and scripts/error_analysis.py first.
@@ -251,7 +252,7 @@ def main():
     s = json.load(open(sdir / "summary.json"))
     global PAIR_IDS  # the pairs this summary was scored on (Update 2 has 5, later summaries more)
     PAIR_IDS = list(s["common_set"]["per_pair"])
-    models = list(s["models"])
+    models = [m for m in s["models"] if m in MODEL_LABEL_SHORT]  # the four backbones; ablation runs are in the tables
     fig_f1_per_pair(s, models, out)
     fig_universality(s, models, out)
     fig_duration(s, models, out)
